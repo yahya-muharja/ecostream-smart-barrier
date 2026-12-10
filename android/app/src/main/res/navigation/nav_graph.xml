@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/barrierListFragment">
+
+    <fragment
+        android:id="@+id/barrierListFragment"
+        android:name="id.polbeng.ecostream.ui.barrier.BarrierListFragment"
+        android:label="Barrier"
+        tools:layout="@layout/fragment_barrier_list">
+        <action
+            android:id="@+id/actionBarrierListToDetail"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="id.polbeng.ecostream.ui.barrier.DetailFragment"
+        android:label="Detail Barrier"
+        tools:layout="@layout/fragment_detail">
+        <argument
+            android:name="deviceId"
+            app:argType="string" />
+    </fragment>
+</navigation>
