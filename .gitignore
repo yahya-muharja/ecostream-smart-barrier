@@ -1,0 +1,48 @@
+# OS
+Thumbs.db
+.DS_Store
+
+# Node
+node_modules/
+*.log
+npm-debug.log*
+.pnp/
+.pnp.js
+
+# Build
+build/
+dist/
+*.pptx
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Java/Kotlin
+*.class
+*.jar
+*.war
+*.ear
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+
+# PostgreSQL portable
+pgsql15/
+pgdata/
+*.dump
+*.pid
+
+# IDE
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+.env.*.local
