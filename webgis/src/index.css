@@ -1011,3 +1011,77 @@ textarea:focus-visible,
   .proto-usertext { display: none; }
   .proto-page-title { font-size: 16px; }
 }
+
+/* ---------- smoothness: transisi, animasi masuk, skeleton ----------
+   Semua animasi berhenti nyaris seketika pada prefers-reduced-motion
+   berkat blok reduce di atas (durasi dipaksa 0.01ms !important). */
+@keyframes ecoPageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.proto-content > * {
+  animation: ecoPageIn 0.25s ease-out;
+}
+
+.eco-btn,
+.eco-tab-btn,
+.eco-btn-sm,
+.eco-submit,
+.proto-nav-item,
+.proto-unit-row,
+.eco-kpi,
+.eco-panel {
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease, transform 0.18s ease, color 0.18s ease;
+}
+
+.eco-btn:active,
+.eco-tab-btn:active,
+.eco-btn-sm:active,
+.eco-submit:active,
+.proto-nav-item:active,
+.proto-unit-row:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eco-kpi:hover,
+  .proto-unit-row:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes ecoShimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.eco-skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: ecoShimmer 1.2s ease-in-out infinite;
+  border-radius: 10px;
+}
+
+.eco-skeleton-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .eco-skeleton-kpis { grid-template-columns: 1fr 1fr; }
+}

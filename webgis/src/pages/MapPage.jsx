@@ -42,17 +42,20 @@ export default function MapPage() {
 
   if (loading) {
     return (
-      <div className="eco-login">
-        <div style={{ textAlign: 'center' }}>
-          <div
-            style={{
-              width: 40, height: 40, border: '3px solid #E2E8F0', borderTopColor: '#0D9488',
-              borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 16px',
-            }}
-          />
-          <p style={{ color: '#64748B', margin: 0 }}>Memuat peta...</p>
+      <AppShell>
+        <div className="proto-overview" aria-busy="true" aria-label="Memuat peta">
+          <div className="eco-skeleton-kpis">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="eco-skeleton" style={{ height: 96 }} />
+            ))}
+          </div>
+          <div className="proto-overview-grid">
+            <div className="eco-skeleton" style={{ minHeight: 420 }} />
+            <div className="eco-skeleton" style={{ minHeight: 420 }} />
+          </div>
+          <span className="sr-only" role="status">Memuat peta...</span>
         </div>
-      </div>
+      </AppShell>
     );
   }
 

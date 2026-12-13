@@ -14,15 +14,21 @@ const pinSvg = (color) =>
      <circle cx="13" cy="13" r="4.5" fill="#FFFFFF"/>
    </svg>`;
 
-const iconFor = (status) =>
-  L.divIcon({
-    html: pinSvg(PIN_COLORS[status] || PIN_COLORS.NORMAL),
-    className: '',
-    iconSize: [26, 38],
-    iconAnchor: [13, 38],
-    popupAnchor: [0, -36],
-    tooltipAnchor: [13, -38],
-  });
+const iconCache = {};
+const iconFor = (status) => {
+  const key = PIN_COLORS[status] ? status : 'NORMAL';
+  if (!iconCache[key]) {
+    iconCache[key] = L.divIcon({
+      html: pinSvg(PIN_COLORS[key]),
+      className: '',
+      iconSize: [26, 38],
+      iconAnchor: [13, 38],
+      popupAnchor: [0, -36],
+      tooltipAnchor: [13, -38],
+    });
+  }
+  return iconCache[key];
+};
 
 export default function MapView({ barriers, onBarrierClick, center = [1.48, 102.13], zoom = 13 }) {
   return (
