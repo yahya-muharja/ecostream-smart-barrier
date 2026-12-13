@@ -94,6 +94,13 @@ export default function AppShell({ children }) {
           {item('/alerts', 'Pusat Peringatan', path === '/alerts', openAlerts)}
           {item('/reports', 'Laporan Evakuasi', path === '/reports')}
           {item('/about', 'Tentang', path === '/about')}
+          <button
+            type="button"
+            className="proto-nav-item proto-nav-logout"
+            onClick={logout}
+          >
+            <span>Keluar</span>
+          </button>
         </nav>
 
         <div className="proto-sb-status" aria-label="Status koneksi sistem">
@@ -129,7 +136,7 @@ export default function AppShell({ children }) {
                 <small>{user?.role || ''}</small>
               </span>
             </div>
-            <button type="button" className="eco-btn" onClick={logout}>
+            <button type="button" className="eco-btn proto-topbar-logout" onClick={logout}>
               Keluar
             </button>
           </div>

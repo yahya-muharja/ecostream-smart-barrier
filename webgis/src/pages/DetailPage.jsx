@@ -188,13 +188,6 @@ export default function DetailPage() {
 
         {allBarriers.length > 0 && (
           <div className="eco-toolbar-row">
-            <button
-              type="button"
-              className="eco-btn"
-              onClick={() => navigate("/")}
-            >
-              &larr; Kembali ke Peta
-            </button>
             <span style={{ fontSize: 13, fontWeight: 700, color: "#1E3A5F" }}>
               Pilih Unit:
             </span>
@@ -444,7 +437,7 @@ export default function DetailPage() {
           </section>
         </div>
 
-        <section className="eco-panel">
+        <section className="eco-panel" style={{ textAlign: "center" }}>
           <h2>Kirim Evakuasi</h2>
           <p
             className="eco-panel-note"
@@ -474,7 +467,7 @@ export default function DetailPage() {
 
           <form
             onSubmit={handleSubmit}
-            style={{ display: "grid", gap: 14, maxWidth: 560 }}
+            style={{ display: "grid", gap: 14, maxWidth: 560, margin: "0 auto" }}
           >
             <div className="eco-form-grid">
               <label className="eco-field">

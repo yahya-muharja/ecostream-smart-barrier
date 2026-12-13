@@ -830,6 +830,10 @@ textarea:focus-visible,
   color: #fff;
 }
 
+.proto-nav-logout {
+  display: none;
+}
+
 .proto-sb-status {
   margin-top: auto;
   background: rgba(15, 23, 42, 0.4);
@@ -962,7 +966,8 @@ textarea:focus-visible,
 
 .proto-card-head h2 { margin: 0; font-size: 14px; font-weight: 700; color: #1e3a5f; }
 .proto-card-meta { font-size: 11.5px; color: #64748b; font-family: Consolas, monospace; }
-.proto-map-body { flex: 1 1 auto; min-height: 0; position: relative; }
+.proto-map-body { flex: 1 1 auto; min-height: 0; position: relative; touch-action: none; }
+.proto-map-body .leaflet-container { touch-action: none; }
 
 .proto-unit-list { padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
 
@@ -992,9 +997,11 @@ textarea:focus-visible,
   .proto-maincol { min-width: 0; }
   .proto-content { min-width: 0; }
   .proto-brand { padding: 0 4px 10px; }
-  .proto-nav { flex-direction: row; overflow-x: auto; margin-top: 10px; padding-bottom: 2px; scrollbar-width: none; }
+  .proto-nav { flex-direction: row; flex-wrap: wrap; overflow: visible; margin-top: 10px; padding-bottom: 2px; }
   .proto-nav::-webkit-scrollbar { display: none; }
   .proto-nav-item { width: auto; flex: 0 0 auto; white-space: nowrap; }
+  .proto-nav-logout { display: flex; }
+  .proto-topbar-logout { display: none; }
   .proto-sb-status { display: none; }
   .proto-maincol { height: auto; min-height: 0; }
   .proto-topbar { padding: 10px 14px; }

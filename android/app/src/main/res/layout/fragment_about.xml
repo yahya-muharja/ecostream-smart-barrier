@@ -53,7 +53,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            android:text="Profil Developer — Kelompok 1 D4 RPL"
+            android:text="Profil Developer"
             android:textColor="#1E3A5F"
             android:textSize="17sp"
             android:textStyle="bold" />
@@ -83,12 +83,5 @@
             android:textColor="#0D9488"
             android:textSize="13sp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="© Kelompok 1 D4 RPL Politeknik Negeri Bengkalis"
-            android:textColor="#94A3B8"
-            android:textSize="11sp" />
     </LinearLayout>
 </ScrollView>

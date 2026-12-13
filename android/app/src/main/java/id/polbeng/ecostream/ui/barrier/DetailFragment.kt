@@ -14,6 +14,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.github.mikephil.charting.components.LimitLine
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.LineData
@@ -187,6 +188,21 @@ class DetailFragment : Fragment() {
                 axisMaximum = 100f
                 textColor = Color.parseColor("#64748B")
                 gridColor = Color.parseColor("#E2E8F0")
+                removeAllLimitLines()
+                addLimitLine(LimitLine(60f, "WARNING 60%").apply {
+                    lineColor = Color.parseColor("#F59E0B")
+                    lineWidth = 1.5f
+                    enableDashedLine(6f, 4f, 0f)
+                    textColor = Color.parseColor("#B45309")
+                    textSize = 9f
+                })
+                addLimitLine(LimitLine(80f, "CRITICAL 80%").apply {
+                    lineColor = Color.parseColor("#EF4444")
+                    lineWidth = 1.5f
+                    enableDashedLine(6f, 4f, 0f)
+                    textColor = Color.parseColor("#B91C1C")
+                    textSize = 9f
+                })
             }
             xAxis.apply {
                 position = XAxis.XAxisPosition.BOTTOM

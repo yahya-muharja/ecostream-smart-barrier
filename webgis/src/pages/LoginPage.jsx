@@ -61,11 +61,6 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="eco-login-foot">
-          <span>
-            Kelompok 1 D4 RPL &mdash; Politeknik Negeri Bengkalis (TA 2026/2027)
-          </span>
-        </div>
       </section>
 
       <section className="eco-login-panel">

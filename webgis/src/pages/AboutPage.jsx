@@ -37,7 +37,7 @@ export default function AboutPage() {
           </section>
 
           <section className="eco-panel" style={{ textAlign: 'left', marginBottom: 20 }}>
-            <h3 style={{ margin: '0 0 12px', color: '#1E3A5F', textAlign: 'center' }}>Anggota Kelompok 1 — D4 RPL</h3>
+            <h3 style={{ margin: '0 0 12px', color: '#1E3A5F', textAlign: 'center' }}>Profil Developer</h3>
             <div style={{ display: 'grid', gap: 10 }}>
               {[
                 { nama: 'Yahya Muharja', nim: '6304240060', peran: 'Project Manager / Hustler' },
@@ -87,9 +87,6 @@ export default function AboutPage() {
               Repositori: <a href="https://github.com/yahya-muharja/ecostream-smart-barrier" target="_blank" rel="noopener" style={{ color: '#0D9488' }}>
                 github.com/yahya-muharja/ecostream-smart-barrier
               </a>
-            </p>
-            <p style={{ margin: '8px 0 0', color: '#94A3B8', fontSize: 12, textAlign: 'center' }}>
-              Tahun Akademik 2026/2027 &copy; Kelompok 1 D4 RPL Politeknik Negeri Bengkalis
             </p>
           </section>
 

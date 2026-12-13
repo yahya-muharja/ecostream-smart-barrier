@@ -32,7 +32,16 @@ const iconFor = (status) => {
 
 export default function MapView({ barriers, onBarrierClick, center = [1.48, 102.13], zoom = 13 }) {
   return (
-    <MapContainer center={center} zoom={zoom} scrollWheelZoom className="eco-map">
+    <MapContainer
+      center={center}
+      zoom={zoom}
+      scrollWheelZoom
+      dragging
+      touchZoom
+      doubleClickZoom
+      keyboard
+      className="eco-map"
+    >
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
