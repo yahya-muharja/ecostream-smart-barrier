@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "EcoStream — Mobile II Demo",
+    "description": "Koleksi demo REST API EcoStream untuk presentasi Pemrograman Mobile II. Jalankan berurutan: Health → Login Admin → Login Officer → Barriers → Telemetry → Alerts → Command → Evacuation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000/api" },
+    { "key": "token_admin", "value": "" },
+    { "key": "token_officer", "value": "" },
+    { "key": "alert_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "const j = pm.response.json();", "console.log('DB:', j.database, '| MQTT:', j.mqtt_broker);"] }
+        }
+      ]
+    },
+    {
+      "name": "02 Login Admin DLH",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin.dlh@bengkaliskab.go.id\",\n  \"password\": \"EcoStream#2026\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test('200 + JWT', () => pm.response.to.have.status(200));", "const j = pm.response.json();", "pm.environment.set('token_admin', j.access_token);", "console.log('Role:', j.user.role, '| TTL:', j.expires_in_sec, 's');"] }
+        }
+      ]
+    },
+    {
+      "name": "03 Login Petugas Lapangan",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"petugas1@bengkaliskab.go.id\",\n  \"password\": \"EcoStream#2026\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test('200 + JWT', () => pm.response.to.have.status(200));", "const j = pm.response.json();", "pm.environment.set('token_officer', j.access_token);", "console.log('Role:', j.user.role);"] }
+        }
+      ]
+    },
+    {
+      "name": "04 Login Gagal (401)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin.dlh@bengkaliskab.go.id\",\n  \"password\": \"password-salah\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test('401 UNAUTHORIZED', () => pm.response.to.have.status(401));"] }
+        }
+      ]
+    },
+    {
+      "name": "05 Daftar Barrier (Peta)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token_admin}}" }],
+        "url": { "raw": "{{base_url}}/barriers", "host": ["{{base_url}}"], "path": ["barriers"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "const j = pm.response.json();", "pm.test('>= 3 barrier', () => pm.expect(j.count).to.be.at.least(3));", "j.data.forEach(b => console.log(b.device_id, b.capacity_percent + '%', b.capacity_status));"] }
+        }
+      ]
+    },
+    {
+      "name": "06 Detail Barrier NODE-01",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token_admin}}" }],
+        "url": { "raw": "{{base_url}}/barriers/ECOSTREAM-NODE-01", "host": ["{{base_url}}"], "path": ["barriers", "ECOSTREAM-NODE-01"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "const d = pm.response.json().data;", "console.log('Kapasitas:', d.capacity_percent + '%', d.capacity_status, '| Geofence:', d.geofence_radius_m, 'm');"] }
+        }
+      ]
+    },
+    {
+      "name": "07 Telemetri 24 Jam (Grafik Tren)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token_admin}}" }],
+        "url": {
+          "raw": "{{base_url}}/barriers/ECOSTREAM-NODE-01/telemetry?range=24h",
+          "host": ["{{base_url}}"],
+          "path": ["barriers", "ECOSTREAM-NODE-01", "telemetry"],
+          "query": [{ "key": "range", "value": "24h" }]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "const j = pm.response.json();", "pm.test('ada data', () => pm.expect(j.data.length).to.be.above(0));", "console.log('Baris:', j.data.length, '| Terakhir:', j.data.at(-1).capacity_percent + '%');"] }
+        }
+      ]
+    },
+    {
+      "name": "08 Daftar Alert OPEN",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token_admin}}" }],
+        "url": {
+          "raw": "{{base_url}}/alerts?status=OPEN",
+          "host": ["{{base_url}}"],
+          "path": ["alerts"],
+          "query": [{ "key": "status", "value": "OPEN" }]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "const j = pm.response.json();", "const open = (j.data || []).find(a => a.status === 'OPEN');", "if (open) { pm.environment.set('alert_id', open.alert_id); console.log('Alert OPEN:', open.alert_id, open.alert_type); } else { console.log('Tidak ada alert OPEN'); }"] }
+        }
+      ]
+    },
+    {
+      "name": "09 Terima Tugas (PATCH ACK)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token_officer}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"ACKNOWLEDGED\"\n}" },
+        "url": { "raw": "{{base_url}}/alerts/{{alert_id}}", "host": ["{{base_url}}"], "path": ["alerts", "{{alert_id}}"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test('200 ACKNOWLEDGED', () => pm.response.to.have.status(200));", "const d = pm.response.json().data;", "pm.test('status ACK', () => pm.expect(d.status).to.eql('ACKNOWLEDGED'));", "console.log('Di-ACK oleh:', d.acknowledged_by);"] }
+        }
+      ]
+    },
+    {
+      "name": "10 Kirim Evakuasi (POST 201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token_officer}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"device_id\": \"ECOSTREAM-NODE-01\",\n  \"alert_id\": \"{{alert_id}}\",\n  \"collected_weight_kg\": 12.5,\n  \"before_capacity_pct\": 88.1,\n  \"after_capacity_pct\": 7.4,\n  \"photo_url\": \"https://cdn.ecostream-bengkalis.id/evac/demo_mobile2.jpg\",\n  \"notes\": \"Evakuasi darat K3 - demo Mobile II\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/evacuations", "host": ["{{base_url}}"], "path": ["evacuations"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test('201 Created', () => pm.response.to.have.status(201));", "const d = pm.response.json().data;", "console.log('Report:', d.report_id, '| Berat:', d.collected_weight_kg, 'kg | Petugas:', d.officer_name);"] }
+        }
+      ]
+    },
+    {
+      "name": "11 Riwayat Evakuasi + Tonase",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token_admin}}" }],
+        "url": { "raw": "{{base_url}}/evacuations", "host": ["{{base_url}}"], "path": ["evacuations"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "const j = pm.response.json();", "console.log('Total tonase:', j.total_weight_kg, 'kg | Laporan:', j.data.length);"] }
+        }
+      ]
+    },
+    {
+      "name": "12 Perintah Tare (ADMIN → 202)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token_admin}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"command\": \"TARE_LOADCELL\"\n}" },
+        "url": { "raw": "{{base_url}}/barriers/ECOSTREAM-NODE-01/cmd", "host": ["{{base_url}}"], "path": ["barriers", "ECOSTREAM-NODE-01", "cmd"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test('202 Accepted', () => pm.response.to.have.status(202));", "console.log('MQTT topic:', pm.response.json().mqtt_topic);"] }
+        }
+      ]
+    },
+    {
+      "name": "13 Perintah Ditolak (OFFICER → 403)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token_officer}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"command\": \"TARE_LOADCELL\"\n}" },
+        "url": { "raw": "{{base_url}}/barriers/ECOSTREAM-NODE-01/cmd", "host": ["{{base_url}}"], "path": ["barriers", "ECOSTREAM-NODE-01", "cmd"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": { "exec": ["pm.test('403 FORBIDDEN (RBAC)', () => pm.response.to.have.status(403));"] }
+        }
+      ]
+    }
+  ]
+}

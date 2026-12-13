@@ -1,0 +1,251 @@
+{
+	"id": "0dd157e3-8536-4f95-823e-7cf609e28e2a",
+	"name": "EcoStream — Mobile II Demo",
+	"timestamp": "2026-12-09T04:00:05.478Z",
+	"collection_id": "55420599-f58b742a-1249-410d-8b58-34388970949b",
+	"folder_id": 0,
+	"environment_id": "55420599-eb053673-0af1-42fe-9540-c22e745fbab7",
+	"totalPass": 8,
+	"delay": 0,
+	"persist": true,
+	"status": "error",
+	"startedAt": "2026-12-09T04:00:04.367Z",
+	"totalFail": 1,
+	"results": [
+		{
+			"id": "0f8d05e9-c109-4601-8eeb-39ae6be7e54e",
+			"name": "01 Health",
+			"url": "http://localhost:3000/api/health",
+			"time": 29,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"200 OK": true
+			},
+			"testPassFailCounts": {
+				"200 OK": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				29
+			],
+			"allTests": [
+				{
+					"200 OK": true
+				}
+			]
+		},
+		{
+			"id": "3560bf79-ff31-4bb7-a324-687b9aa78c5c",
+			"name": "02 Login Admin DLH",
+			"url": "http://localhost:3000/api/auth/login",
+			"time": 70,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"200 + JWT": true
+			},
+			"testPassFailCounts": {
+				"200 + JWT": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				70
+			],
+			"allTests": [
+				{
+					"200 + JWT": true
+				}
+			]
+		},
+		{
+			"id": "eb08b976-743c-4313-b876-6263139f4e94",
+			"name": "03 Login Petugas Lapangan",
+			"url": "http://localhost:3000/api/auth/login",
+			"time": 67,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"200 + JWT": true
+			},
+			"testPassFailCounts": {
+				"200 + JWT": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				67
+			],
+			"allTests": [
+				{
+					"200 + JWT": true
+				}
+			]
+		},
+		{
+			"id": "eba0765d-3465-4549-9e69-7f3e5847135f",
+			"name": "04 Login Gagal (401)",
+			"url": "http://localhost:3000/api/auth/login",
+			"time": 62,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"401 UNAUTHORIZED": true
+			},
+			"testPassFailCounts": {
+				"401 UNAUTHORIZED": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				62
+			],
+			"allTests": [
+				{
+					"401 UNAUTHORIZED": true
+				}
+			]
+		},
+		{
+			"id": "470c40e2-03a4-41ef-ad03-cce5e2f96333",
+			"name": "05 Daftar Barrier (Peta)",
+			"url": "http://localhost:3000/api/barriers",
+			"time": 8,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"200 OK": true,
+				">= 3 barrier": true
+			},
+			"testPassFailCounts": {
+				"200 OK": {
+					"pass": 1,
+					"fail": 0
+				},
+				">= 3 barrier": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"200 OK": true,
+					">= 3 barrier": true
+				}
+			]
+		},
+		{
+			"id": "6f3787f9-deca-4c5f-a744-3ae4636411a5",
+			"name": "06 Detail Barrier NODE-01",
+			"url": "http://localhost:3000/api/barriers/ECOSTREAM-NODE-01",
+			"time": 4,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"200 OK": true
+			},
+			"testPassFailCounts": {
+				"200 OK": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				4
+			],
+			"allTests": [
+				{
+					"200 OK": true
+				}
+			]
+		},
+		{
+			"id": "dfcfd02f-1464-436c-adbf-ffbe86b3d993",
+			"name": "07 Telemetri 24 Jam (Grafik Tren)",
+			"url": "http://localhost:3000/api/barriers/ECOSTREAM-NODE-01/telemetry?range=24h",
+			"time": 4,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"200 OK": true,
+				"ada data": false
+			},
+			"testPassFailCounts": {
+				"200 OK": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ada data": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				4
+			],
+			"allTests": [
+				{
+					"200 OK": true,
+					"ada data": false
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 244,
+	"collection": {
+		"requests": [
+			{
+				"id": "0f8d05e9-c109-4601-8eeb-39ae6be7e54e",
+				"method": "GET"
+			},
+			{
+				"id": "3560bf79-ff31-4bb7-a324-687b9aa78c5c",
+				"method": "POST"
+			},
+			{
+				"id": "eb08b976-743c-4313-b876-6263139f4e94",
+				"method": "POST"
+			},
+			{
+				"id": "eba0765d-3465-4549-9e69-7f3e5847135f",
+				"method": "POST"
+			},
+			{
+				"id": "470c40e2-03a4-41ef-ad03-cce5e2f96333",
+				"method": "GET"
+			},
+			{
+				"id": "6f3787f9-deca-4c5f-a744-3ae4636411a5",
+				"method": "GET"
+			},
+			{
+				"id": "dfcfd02f-1464-436c-adbf-ffbe86b3d993",
+				"method": "GET"
+			}
+		]
+	}
+}

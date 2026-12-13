@@ -1,7 +1,8 @@
 # EcoStream — Smart Trash Barrier IoT
 
-Proyek Kelompok 1, D4 Rekayasa Perangkat Lunak, Politeknik Negeri Bengkalis.
-Mata kuliah Manajemen Proyek Perangkat Lunak & Pemrograman Mobile II, T.A. 2026/2027.
+Barrier sampah pintar bertenaga surya untuk memantau kapasitas dan posisi perangkap
+sampah di kanal Kabupaten Bengkalis. Proyek Kelompok 1, D4 Rekayasa Perangkat Lunak,
+Politeknik Negeri Bengkalis — T.A. 2026/2027.
 
 ## Anggota
 
@@ -16,89 +17,141 @@ Dosen pengampu: Muhammad Ridho Nosa, S.T., M.Kom.
 ## Struktur repositori
 
 ```unknown
-webgis/    Aplikasi WebGIS (React + Leaflet + Chart.js) — dashboard DLH
-android/   Aplikasi Android petugas (Kotlin, Retrofit, MPAndroidChart)
-```
-
-Backend (Node.js REST API + MQTT worker), skema database, kontrak OpenAPI, mock ESP32,
-dan laporan proyek berada di folder MPPL:
-
-```unknown
-D:\Semester V\Manajemen Proyek Perangkat Lunak\
-├── WBS 1.2.2\schema.sql, seed.sql
-├── WBS 1.2.5\openapi.yaml
-├── WBS 1.3.1\mock_esp32.py
-└── WBS 1.3.3\src\           <- REST API + MQTT worker
+.
+├── backend/     REST API Express + MQTT worker (ingest telemetri)
+├── db/          Skema, seed, dan query verifikasi PostgreSQL
+├── webgis/      Dashboard WebGIS (React + Leaflet + Chart.js)
+└── android/     Aplikasi petugas (Kotlin, Retrofit, MPAndroidChart)
 ```
 
 ## Prasyarat
 
 - Node.js 18+
-- PostgreSQL 15 (port 5433)
-- Android Studio (compileSdk 37, minSdk 24)
-- Python 3.10+ (mock sensor, opsional)
+- PostgreSQL 13+ (diuji 15.14), port default proyek `5433`
+- Android Studio (compileSdk 37, minSdk 24) untuk aplikasi Android
+- Python 3.10+ hanya untuk simulator sensor (opsional)
 
-## Menjalankan (4 terminal)
+## Menjalankan
 
-1. Database:
+Tiga langkah, semuanya dari root repo.
 
-```powershell
-& "C:\Users\Admin\pgsql15\pgsql\bin\postgres.exe" -D "C:\Users\Admin\pgsql15\pgdata" -p 5433
-```
-
-2. REST API:
+### 1. Database
 
 ```powershell
-cd "D:\Semester V\Manajemen Proyek Perangkat Lunak\WBS 1.3.3"
-node src/server.js
+createdb -h localhost -p 5433 -U postgres ecostream
+psql -h localhost -p 5433 -U postgres -d ecostream -f db/ecostream_migration.sql
+psql -h localhost -p 5433 -U postgres -d ecostream -f db/seed.sql
 ```
 
-3. Worker MQTT (opsional, untuk data sensor live):
+Detail, termasuk cara menyalakan PostgreSQL portable: [`db/README.md`](db/README.md).
+
+### 2. Backend (REST API + MQTT worker)
 
 ```powershell
-cd "D:\Semester V\Manajemen Proyek Perangkat Lunak\WBS 1.3.3"
-node src/mqtt_worker.js
+cd backend
+Copy-Item .env.example .env
+npm install
+node src/server.js     # terminal 1
+node src/mqtt_worker.js # terminal 2, untuk data sensor live
 ```
 
-4. WebGIS:
+Atau sekali jalan: `powershell -ExecutionPolicy Bypass -File .\start_demo.ps1`.
+
+- API: <http://localhost:3000/api>
+- Health: <http://localhost:3000/api/health>
+
+### 3. WebGIS
 
 ```powershell
 cd webgis
-npm install
+Copy-Item .env.example .env
+npm install --legacy-peer-deps
 npm start
 ```
 
-WebGIS: <http://localhost:3001> · API: <http://localhost:3000/api>
+Buka <http://localhost:3001>. `--legacy-peer-deps` diperlukan karena template CRA
+memakai `react@19` sementara `@testing-library/react` masih `react@18`.
 
-### Android
+Untuk demo tanpa dev server: `npm run build` lalu `node serve-build.js` (port 3002).
 
-Buka folder `android/` di Android Studio, jalankan `app` di emulator.
-Emulator memakai `http://10.0.2.2:3000/api` (localhost mesin host).
-Untuk HP fisik, ubah `BASE_URL` di `api/RetrofitClient.kt` ke IP laptop.
+### 4. Android
+
+Buka folder `android/` di Android Studio, jalankan konfigurasi `app` di emulator.
+`local.properties` dibuat otomatis oleh Android Studio.
+
+- Emulator: API diakses lewat `http://10.0.2.2:3000/api` (sudah default).
+- HP fisik: ganti `BASE_URL` di `android/app/src/main/java/id/polbeng/ecostream/api/RetrofitClient.kt`
+  menjadi `http://<IP-laptop>:3000/api`, dan pastikan port 3000 tidak diblokir firewall.
 
 ## Akun demo
 
 | Email | Password | Peran |
-|-------|----------|-------|
+|---|---|---|
 | admin.dlh@bengkaliskab.go.id | EcoStream#2026 | ADMIN_DLH |
 | petugas1@bengkaliskab.go.id | EcoStream#2026 | FIELD_OFFICER |
 
-## Reset data demo
+## Endpoint utama
 
-```powershell
-$env:PGPASSWORD = "postgres"
-& "C:\Users\Admin\pgsql15\pgsql\bin\psql.exe" -h localhost -p 5433 -U postgres -d ecostream `
-  -f "D:\Semester V\Manajemen Proyek Perangkat Lunak\WBS 1.3.2\seed.sql"
-```
+| Metode | Path | Fungsi |
+|---|---|---|
+| POST | `/api/auth/login` | Login, mengembalikan JWT |
+| GET | `/api/barriers` | Daftar barrier + status terakhir |
+| GET | `/api/barriers/:id` | Detail satu barrier |
+| GET | `/api/barriers/:id/telemetry?range=24h` | Telemetri (`1h`, `24h`, `7d`, `30d`) |
+| GET | `/api/alerts?status=OPEN` | Daftar alert |
+| PATCH | `/api/alerts/:id` | Ubah status alert |
+| POST | `/api/evacuations` | Lapor evakuasi, alert terkait jadi `RESOLVED` |
+| GET | `/api/evacuations` | Riwayat evakuasi + total berat |
+| POST | `/api/barriers/:id/cmd` | Kirim perintah MQTT ke perangkat |
 
-Seed menggeser jendela waktu ke sekarang (96 telemetri 24 jam terakhir, 1 alert OPEN),
-sehingga grafik WebGIS dan menu evakuasi Android selalu punya data.
+Koleksi Postman: `backend/postman/EcoStream_Mobile2.postman_collection.json`.
 
 ## Alur integrasi
 
 ```unknown
-ESP32 / mock_esp32.py --MQTT--> broker.emqx.io --> mqtt_worker.js --> PostgreSQL
-                                                                        ^
-                                                                        |
-                                                       REST API (:3000) -+--> WebGIS / Android
+ESP32 / mock sensor --MQTT--> broker.emqx.io --> mqtt_worker.js --> PostgreSQL
+                                                                       ^
+                                                                       |
+                                                       REST API (:3000) +--> WebGIS / Android
 ```
+
+Ambang kapasitas: `< 60%` NORMAL, `60–79%` WARNING, `>= 80%` CRITICAL.
+Geofence default 25 m (Haversine). Interval kirim sensor 15 menit.
+
+## Alur kontribusi
+
+```powershell
+git checkout main
+git pull --rebase origin main
+git checkout -b feat/nama-fitur
+# ... kerja ...
+git add -A
+git commit -m "feat(webgis): tambah filter status"
+git push -u origin feat/nama-fitur
+```
+
+Buka Pull Request, minta review, lalu **Squash and merge**. Jangan push langsung ke `main`.
+
+Pemilik folder: `android/` → Muthohhirin; `backend/` dan `db/` → Ratmawati;
+`webgis/src/api`, `webgis/src/contexts`, dan README → Yahya.
+
+## Sebelum demo
+
+```powershell
+psql -h localhost -p 5433 -U postgres -d ecostream -f db/seed.sql
+```
+
+Seed menggeser jendela waktu ke sekarang (96 telemetri, 1 alert `OPEN`), jadi grafik
+dan menu evakuasi selalu punya data.
+
+## Masalah umum
+
+| Gejala | Sebab | Solusi |
+|---|---|---|
+| `ECONNREFUSED 5433` | PostgreSQL belum jalan | nyalakan server, lihat `db/README.md` |
+| `/api/health` → `database: DISCONNECTED` | `DATABASE_URL` salah | periksa `backend/.env` |
+| `/api/health` → `mqtt_broker: DISCONNECTED` | broker publik lambat | tunggu, worker reconnect otomatis |
+| Grafik kosong di WebGIS | data seed kedaluwarsa | jalankan `db/seed.sql` |
+| WebGIS dari HP tidak konek | API di `localhost` | akses lewat IP laptop, buka port 3000 |
+| `npm start` gagal `ERESOLVE` | konflik peer React | pakai `npm install --legacy-peer-deps` |
+| Login 429 | rate limit 50 percobaan / 5 menit | tunggu 5 menit |
