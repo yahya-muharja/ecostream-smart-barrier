@@ -4,9 +4,9 @@
   "description": "Dashboard monitoring kapasitas barrier sampah IoT DLH Kabupaten Bengkalis.",
   "icons": [
     {
-      "src": "favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "logo-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ],

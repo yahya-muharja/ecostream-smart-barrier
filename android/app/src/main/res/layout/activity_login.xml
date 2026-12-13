@@ -24,7 +24,8 @@
                 android:layout_width="50dp"
                 android:layout_height="50dp"
                 android:contentDescription="@string/app_name"
-                android:src="@drawable/ic_splash_logo" />
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_splash_icon" />
 
             <TextView
                 android:layout_width="wrap_content"

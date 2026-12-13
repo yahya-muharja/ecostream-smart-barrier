@@ -19,8 +19,8 @@ export default function MapPage({ onLogout, user }) {
     Promise.all([
       getBarriers(),
       getAlerts('OPEN'),
-      getEvacuations().catch(() => ({ data: { total_weight_kg: 0 } })),
-      getHealth().catch(() => ({ data: null })),
+      getEvacuations().catch((e) => { console.warn('Gagal memuat total evakuasi', e); return { data: { total_weight_kg: 0 } }; }),
+      getHealth().catch((e) => { console.warn('Gagal memuat status koneksi', e); return { data: null }; }),
     ])
       .then(([b, a, ev, h]) => {
         setBarriers(b.data.data || []);

@@ -30,10 +30,10 @@ export default function AboutPage() {
 
           <div style={{ marginBottom: 24 }}>
             <img
-              src="/logo-wordmark.svg"
+              src="/logo-icon.png"
               alt="Logo EcoStream"
-              width={300}
-              style={{ maxWidth: '80%', height: 'auto', margin: '0 auto 16px', display: 'block' }}
+              height={140}
+              style={{ height: 140, width: 'auto', maxWidth: '60%', margin: '0 auto 16px', display: 'block' }}
             />
             <h2 style={{ margin: '0 0 8px', color: '#1E3A5F', fontSize: 28 }}>EcoStream</h2>
             <p style={{ margin: 0, color: '#64748B', fontSize: 15 }}>
