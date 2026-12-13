@@ -4,6 +4,10 @@ import cors from 'cors';
 import helmet from 'helmet';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import multer from 'multer';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { pool, query } from './db.js';
 import { pub, publishJson } from './mqtt_client.js';
 
@@ -14,6 +18,34 @@ const TOKEN_TTL_SEC = 28800;
 app.use(helmet());
 app.use(cors());
 app.use(express.json({ limit: '256kb' }));
+
+/* ---------- Unggah foto bukti evakuasi (mobile) ---------- */
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const uploadsDir = path.join(__dirname, '..', 'uploads');
+fs.mkdirSync(uploadsDir, { recursive: true });
+const upload = multer({
+  storage: multer.diskStorage({
+    destination: uploadsDir,
+    filename: (_req, file, cb) => {
+      const ext = (path.extname(file.originalname || '').toLowerCase().replace(/[^a-z0-9.]/g, '')) || '.jpg';
+      cb(null, `${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`);
+    },
+  }),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    if (String(file.mimetype || '').startsWith('image/')) cb(null, true);
+    else cb(new Error('Hanya berkas gambar yang diterima.'));
+  },
+});
+app.use('/uploads', express.static(uploadsDir));
+app.post('/api/uploads', auth, (req, res) => {
+  upload.single('photo')(req, res, (err) => {
+    if (err) return fail(res, 400, 'VALIDATION_ERROR', err.message);
+    if (!req.file) return fail(res, 400, 'VALIDATION_ERROR', 'Field photo wajib berupa berkas gambar.');
+    const url = `${req.protocol}://${req.get('host')}/uploads/${req.file.filename}`;
+    res.status(201).json({ success: true, url, filename: req.file.filename, size: req.file.size });
+  });
+});
 
 const h = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const fail = (res, status, error, message) => res.status(status).json({ success: false, error, message });

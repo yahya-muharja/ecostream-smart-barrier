@@ -5,10 +5,12 @@ import android.graphics.Color
 import android.graphics.DashPathEffect
 import android.net.Uri
 import android.os.Bundle
+import android.provider.OpenableColumns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -42,6 +44,37 @@ class DetailFragment : Fragment() {
     private var hasOpenAlert: Boolean = false
     private var currentLat: Double = 1.48275
     private var currentLon: Double = 102.1384
+    private var photoBytes: ByteArray? = null
+    private var photoName: String = ""
+    private var photoMime: String = "image/jpeg"
+
+    private val pickPhoto = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri == null || _binding == null) return@registerForActivityResult
+        val cr = requireContext().contentResolver
+        val name = queryDisplayName(uri) ?: "evac.jpg"
+        val bytes = runCatching { cr.openInputStream(uri)?.use { it.readBytes() } }.getOrNull()
+        if (bytes == null) {
+            Toast.makeText(requireContext(), "Gagal membaca foto terpilih", Toast.LENGTH_LONG).show()
+            return@registerForActivityResult
+        }
+        photoBytes = bytes
+        photoName = name
+        photoMime = cr.getType(uri) ?: "image/jpeg"
+        binding.ivEvacPhoto.setImageURI(uri)
+        binding.ivEvacPhoto.visibility = View.VISIBLE
+        binding.tvPhotoName.text = name
+        binding.tvPhotoStatus.text = "✓ Foto dipilih — akan diunggah bersama laporan"
+    }
+
+    private fun queryDisplayName(uri: Uri): String? {
+        requireContext().contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+            if (c.moveToFirst()) {
+                val idx = c.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                if (idx >= 0) return c.getString(idx)
+            }
+        }
+        return null
+    }
 
     private val deviceId: String by lazy {
         requireArguments().getString("deviceId") ?: ""
@@ -66,6 +99,7 @@ class DetailFragment : Fragment() {
         setupMap()
 
         binding.btnEvacuate.setOnClickListener { submit() }
+        binding.layoutPhotoBox.setOnClickListener { pickPhoto.launch("image/*") }
         binding.btnOpenMaps.setOnClickListener {
             val url = "https://www.google.com/maps/search/?api=1&query=$currentLat,$currentLon"
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
@@ -291,7 +325,10 @@ class DetailFragment : Fragment() {
             weight = weight,
             before = before,
             after = after,
-            notes = binding.etNotes.text?.toString().orEmpty()
+            notes = binding.etNotes.text?.toString().orEmpty(),
+            photoBytes = photoBytes,
+            photoName = photoName,
+            photoMime = photoMime
         )
     }
 
@@ -299,6 +336,11 @@ class DetailFragment : Fragment() {
         binding.etWeight.setText("")
         binding.etAfter.setText("")
         binding.etNotes.setText("")
+        photoBytes = null
+        photoName = ""
+        binding.ivEvacPhoto.visibility = View.GONE
+        binding.tvPhotoName.text = "evac_${deviceId.lowercase()}.jpg"
+        binding.tvPhotoStatus.text = "Ketuk kotak ini untuk memilih foto bukti"
     }
 
     private fun statusColor(s: String): Int = when (s) {

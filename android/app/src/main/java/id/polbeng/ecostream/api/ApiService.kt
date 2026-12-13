@@ -1,6 +1,7 @@
 package id.polbeng.ecostream.api
 
 import id.polbeng.ecostream.model.*
+import okhttp3.MultipartBody
 import retrofit2.Response
 import retrofit2.http.*
 
@@ -41,6 +42,13 @@ interface ApiService {
         @Header("Authorization") auth: String,
         @Body body: AlertPatchRequest
     ): Response<AlertPatchResponse>
+
+    @Multipart
+    @POST("uploads")
+    suspend fun uploadPhoto(
+        @Part photo: MultipartBody.Part,
+        @Header("Authorization") auth: String
+    ): Response<UploadResponse>
 
     @POST("evacuations")
     suspend fun postEvacuation(

@@ -46,3 +46,7 @@ pgdata/
 .env
 .env.local
 .env.*.local
+
+# Unggahan bukti evakuasi hasil runtime (demo)
+backend/uploads/*
+!backend/uploads/.gitkeep

@@ -214,6 +214,15 @@
                     android:orientation="vertical"
                     android:padding="12dp">
 
+                    <ImageView
+                        android:id="@+id/ivEvacPhoto"
+                        android:layout_width="match_parent"
+                        android:layout_height="140dp"
+                        android:layout_marginBottom="8dp"
+                        android:contentDescription="Foto bukti evakuasi terpilih"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+
                     <TextView
                         android:id="@+id/tvPhotoName"
                         android:layout_width="match_parent"
@@ -233,10 +242,11 @@
                         android:textSize="11sp" />
 
                     <TextView
+                        android:id="@+id/tvPhotoStatus"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="✓ Foto kantong bersih siap unggah"
+                        android:text="Ketuk kotak ini untuk memilih foto bukti"
                         android:textColor="#047857"
                         android:textSize="11sp"
                         android:textStyle="bold" />

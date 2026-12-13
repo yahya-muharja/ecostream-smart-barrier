@@ -77,6 +77,13 @@ data class Alert(
 
 data class AlertPatchRequest(val status: String)
 
+data class UploadResponse(
+    val success: Boolean = false,
+    val url: String = "",
+    val filename: String = "",
+    val size: Long = 0
+)
+
 data class AlertPatchResponse(val data: Alert? = null)
 
 data class EvacuationRequest(

@@ -38,25 +38,33 @@ export default function AboutPage() {
 
           <section className="eco-panel" style={{ textAlign: 'left', marginBottom: 20 }}>
             <h3 style={{ margin: '0 0 12px', color: '#1E3A5F', textAlign: 'center' }}>Profil Developer</h3>
-            <div style={{ display: 'grid', gap: 10 }}>
+            <div style={{ display: 'grid', gap: 12 }}>
               {[
                 { nama: 'Yahya Muharja', nim: '6304240060', peran: 'Project Manager / Hustler' },
                 { nama: 'Muthohhirin Hakimi', nim: '6304240061', peran: 'UI/UX & Mobile Kotlin / Hipster' },
                 { nama: 'Ratmawati', nim: '6304240074', peran: 'IoT & Backend / Hacker' },
               ].map((m) => (
                 <div key={m.nim} style={{
-                  display: 'flex', alignItems: 'center', gap: 12,
-                  padding: '12px', background: '#F8FAFC', borderRadius: 8,
-                  border: '1px solid #E2E8F0'
+                  padding: '16px', background: '#FFFFFF', borderRadius: 12,
+                  border: '1px solid #E2E8F0', boxShadow: '0 4px 14px rgba(15,23,42,0.06)', textAlign: 'left'
                 }}>
-                  <div style={{ width: 40, height: 40, borderRadius: '50%', background: '#0D9488',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700 }}>
-                    {m.nama.split(' ').map(w => w[0]).join('')}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
+                    <div style={{ width: 44, height: 44, borderRadius: '50%', background: '#0D9488', flex: '0 0 auto',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700 }}>
+                      {m.nama.split(' ').map(w => w[0]).join('')}
+                    </div>
+                    <div>
+                      <div style={{ fontWeight: 700, color: '#1E3A5F', fontSize: 16 }}>{m.nama}</div>
+                      <div style={{ fontSize: 12, color: '#64748B' }}>NIM: {m.nim}</div>
+                      <div style={{ fontSize: 12, color: '#0D9488', fontWeight: 600 }}>{m.peran}</div>
+                    </div>
                   </div>
-                  <div>
-                    <div style={{ fontWeight: 600, color: '#1E3A5F' }}>{m.nama}</div>
-                    <div style={{ fontSize: 12, color: '#64748B' }}>NIM: {m.nim}</div>
-                    <div style={{ fontSize: 12, color: '#0D9488' }}>{m.peran}</div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr', gap: '4px 12px', fontSize: 13 }}>
+                    <span style={{ color: '#64748B' }}>Email tim</span><span style={{ color: '#334155' }}>kelompok1.rpl@polbeng.ac.id</span>
+                    <span style={{ color: '#64748B' }}>Nomor HP/WA</span><span style={{ color: '#94A3B8' }}>—</span>
+                    <span style={{ color: '#64748B' }}>Program Studi</span><span style={{ color: '#334155' }}>Sarjana Terapan Rekayasa Perangkat Lunak (D4 RPL)</span>
+                    <span style={{ color: '#64748B' }}>Jurusan</span><span style={{ color: '#334155' }}>Teknik Informatika</span>
+                    <span style={{ color: '#64748B' }}>Perguruan Tinggi</span><span style={{ color: '#334155' }}>Politeknik Negeri Bengkalis</span>
                   </div>
                 </div>
               ))}

@@ -61,7 +61,10 @@ class DetailViewModel(private val repo: EcoRepository) : ViewModel() {
         weight: Double,
         before: Double,
         after: Double,
-        notes: String
+        notes: String,
+        photoBytes: ByteArray? = null,
+        photoName: String = "",
+        photoMime: String = "image/jpeg"
     ) {
         val alertId = openAlertId
         if (alertId == null) {
@@ -70,6 +73,15 @@ class DetailViewModel(private val repo: EcoRepository) : ViewModel() {
         }
         _submit.value = SubmitState.Sending
         viewModelScope.launch {
+            var photoUrl = "https://cdn.ecostream-bengkalis.id/evac/${deviceId.lowercase()}.jpg"
+            if (photoBytes != null) {
+                val uploaded = repo.uploadPhoto(photoBytes, photoName.ifBlank { "evac.jpg" }, photoMime)
+                uploaded.onSuccess { photoUrl = it }
+                    .onFailure {
+                        _submit.value = SubmitState.Failed("Gagal mengunggah foto: ${it.message ?: "kesalahan jaringan"}")
+                        return@launch
+                    }
+            }
             repo.postEvacuation(
                 EvacuationRequest(
                     device_id = deviceId,
@@ -77,7 +89,7 @@ class DetailViewModel(private val repo: EcoRepository) : ViewModel() {
                     collected_weight_kg = weight,
                     before_capacity_pct = before,
                     after_capacity_pct = after,
-                    photo_url = "https://cdn.ecostream-bengkalis.id/evac/${deviceId.lowercase()}.jpg",
+                    photo_url = photoUrl,
                     notes = notes
                 )
             ).onSuccess {

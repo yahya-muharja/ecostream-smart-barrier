@@ -3,6 +3,9 @@ package id.polbeng.ecostream.repo
 import id.polbeng.ecostream.api.RetrofitClient
 import id.polbeng.ecostream.model.*
 import id.polbeng.ecostream.util.TokenManager
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.toRequestBody
 
 class EcoRepository(private val tokenManager: TokenManager) {
 
@@ -51,6 +54,14 @@ class EcoRepository(private val tokenManager: TokenManager) {
         val res = api.patchAlert(alertId, authHeader, AlertPatchRequest(status))
         require(res.isSuccessful) { "Gagal memperbarui alert (${res.code()})" }
         res.body()?.data ?: error("Respons alert kosong")
+    }
+
+    suspend fun uploadPhoto(bytes: ByteArray, filename: String, mime: String): Result<String> = runCatching {
+        val body = bytes.toRequestBody(mime.toMediaTypeOrNull())
+        val part = MultipartBody.Part.createFormData("photo", filename, body)
+        val res = api.uploadPhoto(part, authHeader)
+        require(res.isSuccessful) { "Gagal mengunggah foto (${res.code()})" }
+        res.body()?.url ?: error("Respons unggah kosong")
     }
 
     suspend fun postEvacuation(req: EvacuationRequest): Result<EvacuationResponse> = runCatching {

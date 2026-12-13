@@ -3,9 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import {
   getBarrier,
   getTelemetry,
-  getAlerts,
   getBarriers,
-  postEvacuation,
 } from "../api/endpoints";
 import TelemetryChart from "../components/TelemetryChart";
 import StatusBadge from "../components/StatusBadge";
@@ -48,85 +46,25 @@ export default function DetailPage() {
   const [barrier, setBarrier] = useState(null);
   const [allBarriers, setAllBarriers] = useState([]);
   const [telemetry, setTelemetry] = useState([]);
-  const [alertId, setAlertId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
 
-  const [form, setForm] = useState({
-    collected_weight_kg: "",
-    before_capacity_pct: "",
-    after_capacity_pct: "",
-    notes: "",
-  });
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
-  const [submitSuccess, setSubmitSuccess] = useState(false);
 
   useEffect(() => {
     Promise.all([
       getBarrier(id),
       getTelemetry(id),
-      getAlerts("OPEN"),
       getBarriers().catch(() => ({ data: { data: [] } })),
     ])
-      .then(([b, t, a, all]) => {
+      .then(([b, t, all]) => {
         const detail = b.data.data;
         setBarrier(detail);
         setAllBarriers(all.data.data || []);
         setTelemetry(t.data.data || []);
-        const open = (a.data.data || []).find((x) => x.device_id === id);
-        setAlertId(open?.alert_id || null);
-        if (detail) {
-          setForm((f) => ({
-            ...f,
-            before_capacity_pct: String(detail.capacity_percent ?? ""),
-          }));
-        }
       })
       .catch(() => setLoadError("Gagal memuat detail barrier"))
       .finally(() => setLoading(false));
   }, [id]);
-
-  const handleChange = (e) =>
-    setForm({ ...form, [e.target.name]: e.target.value });
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setSubmitError("");
-    setSubmitSuccess(false);
-    setSubmitting(true);
-    try {
-      await postEvacuation({
-        device_id: id,
-        alert_id: alertId,
-        collected_weight_kg: Number(form.collected_weight_kg),
-        before_capacity_pct: Number(form.before_capacity_pct),
-        after_capacity_pct: Number(form.after_capacity_pct),
-        photo_url: "https://cdn.ecostream-bengkalis.id/evac/web_demo.jpg",
-        notes: form.notes,
-      });
-      setSubmitSuccess(true);
-      setForm({
-        collected_weight_kg: "",
-        before_capacity_pct: "",
-        after_capacity_pct: "",
-        notes: "",
-      });
-      setAlertId(null);
-      setBarrier((b) =>
-        b
-          ? {
-              ...b,
-              open_alert_count: Math.max(0, (b.open_alert_count || 1) - 1),
-            }
-          : b,
-      );
-    } catch (err) {
-      setSubmitError(err.response?.data?.message || "Gagal mengirim evakuasi");
-    } finally {
-      setSubmitting(false);
-    }
-  };
 
   if (loading) {
     return (
@@ -437,102 +375,7 @@ export default function DetailPage() {
           </section>
         </div>
 
-        <section className="eco-panel" style={{ textAlign: "center" }}>
-          <h2>Kirim Evakuasi</h2>
-          <p
-            className="eco-panel-note"
-            style={{ color: alertId ? "#065F46" : "#991B1B" }}
-          >
-            {alertId
-              ? `Alert OPEN: ${alertId}`
-              : "Tidak ada alert OPEN. Evakuasi tidak dapat dikirim."}
-          </p>
-
-          {submitSuccess && (
-            <div
-              className="eco-notice"
-              style={{ background: "#D1FAE5", color: "#065F46" }}
-            >
-              Evakuasi berhasil dikirim. Alert otomatis RESOLVED.
-            </div>
-          )}
-          {submitError && (
-            <div
-              className="eco-notice"
-              style={{ background: "#FEE2E2", color: "#991B1B" }}
-            >
-              {submitError}
-            </div>
-          )}
-
-          <form
-            onSubmit={handleSubmit}
-            style={{ display: "grid", gap: 14, maxWidth: 560, margin: "0 auto" }}
-          >
-            <div className="eco-form-grid">
-              <label className="eco-field">
-                <span>Berat Terkumpul (kg) *</span>
-                <input
-                  className="eco-input"
-                  type="number"
-                  step="0.1"
-                  name="collected_weight_kg"
-                  value={form.collected_weight_kg}
-                  onChange={handleChange}
-                  required
-                  placeholder="12.5"
-                />
-              </label>
-              <label className="eco-field">
-                <span>Kapasitas Sebelum (%) *</span>
-                <input
-                  className="eco-input"
-                  type="number"
-                  step="0.1"
-                  name="before_capacity_pct"
-                  value={form.before_capacity_pct}
-                  onChange={handleChange}
-                  required
-                />
-              </label>
-            </div>
-
-            <label className="eco-field">
-              <span>Kapasitas Sesudah (%) *</span>
-              <input
-                className="eco-input"
-                type="number"
-                step="0.1"
-                name="after_capacity_pct"
-                value={form.after_capacity_pct}
-                onChange={handleChange}
-                required
-                placeholder="7.4"
-              />
-            </label>
-
-            <label className="eco-field">
-              <span>Catatan K3</span>
-              <textarea
-                className="eco-input"
-                name="notes"
-                value={form.notes}
-                onChange={handleChange}
-                rows={3}
-                style={{ resize: "vertical" }}
-                placeholder="Catatan kondisi keselamatan kerja..."
-              />
-            </label>
-
-            <button
-              className="eco-submit"
-              type="submit"
-              disabled={submitting || !alertId}
-            >
-              {submitting ? "Mengirim..." : "Kirim Evakuasi"}
-            </button>
-          </form>
-        </section>
+        
       </div>
     </AppShell>
   );
