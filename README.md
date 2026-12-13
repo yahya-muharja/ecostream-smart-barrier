@@ -80,8 +80,15 @@ Buka folder `android/` di Android Studio, jalankan konfigurasi `app` di emulator
 `local.properties` dibuat otomatis oleh Android Studio.
 
 - Emulator: API diakses lewat `http://10.0.2.2:3000/api` (sudah default).
-- HP fisik: ganti `BASE_URL` di `android/app/src/main/java/id/polbeng/ecostream/api/RetrofitClient.kt`
-  menjadi `http://<IP-laptop>:3000/api`, dan pastikan port 3000 tidak diblokir firewall.
+- HP fisik via USB (tanpa WiFi/firewall): build dengan URL localhost lalu teruskan port:
+  ```powershell
+  cd android
+  .\gradlew.bat :app:assembleDebug -PecoApiUrl=http://127.0.0.1:3000/api/
+  adb reverse tcp:3000 tcp:3000
+  adb install -r app\build\outputs\apk\debug\app-debug.apk
+  ```
+- HP fisik via WiFi yang sama dengan laptop: build dengan `-PecoApiUrl=http://<IP-WiFi-laptop>:3000/api/`
+  (cek IP lewat `ipconfig`), pastikan port 3000 tidak diblokir firewall.
 
 ## Akun demo
 

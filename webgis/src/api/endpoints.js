@@ -14,6 +14,8 @@ export const postEvacuation = (data) => api.post('/evacuations', data);
 
 export const getEvacuations = () => api.get('/evacuations');
 
+export const getHealth = () => api.get('/health');
+
 export const getAlerts = (status = 'OPEN') => api.get('/alerts', { params: { status } });
 
 export const getAllAlerts = () => api.get('/alerts');

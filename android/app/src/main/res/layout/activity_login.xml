@@ -16,7 +16,7 @@
             android:background="@drawable/bg_login_hero"
             android:orientation="vertical"
             android:paddingStart="22dp"
-            android:paddingTop="28dp"
+            android:paddingTop="52dp"
             android:paddingEnd="22dp"
             android:paddingBottom="26dp">
 

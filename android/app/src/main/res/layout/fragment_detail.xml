@@ -29,7 +29,8 @@
                     android:layout_height="wrap_content"
                     android:textSize="22sp"
                     android:textStyle="bold"
-                    android:text="ECOSTREAM-NODE-01" />
+                    android:text="ECOSTREAM-NODE-01"
+                    android:textColor="#1E3A5F" />
                 <TextView
                     android:id="@+id/tvStatus"
                     android:layout_width="wrap_content"

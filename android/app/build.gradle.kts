@@ -12,6 +12,8 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+        val apiUrl = (project.findProperty("ecoApiUrl") as String?) ?: "http://10.0.2.2:3000/api/"
+        buildConfigField("String", "API_BASE_URL", "\"$apiUrl\"")
     }
 
     buildTypes {
@@ -26,6 +28,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 

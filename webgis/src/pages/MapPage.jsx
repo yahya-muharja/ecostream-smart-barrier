@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getBarriers, getAlerts, getEvacuations } from '../api/endpoints';
+import { getBarriers, getAlerts, getEvacuations, getHealth } from '../api/endpoints';
 import MapView from '../components/MapView';
 import StatusBadge from '../components/StatusBadge';
 import Logo from '../components/Logo';
@@ -12,14 +12,21 @@ export default function MapPage({ onLogout, user }) {
   const [error, setError] = useState('');
   const [updatedAt, setUpdatedAt] = useState(null);
   const [totalEvacKg, setTotalEvacKg] = useState(0);
+  const [health, setHealth] = useState(null);
   const navigate = useNavigate();
 
   const load = useCallback(() => {
-    Promise.all([getBarriers(), getAlerts('OPEN'), getEvacuations().catch(() => ({ data: { total_weight_kg: 0 } }))])
-      .then(([b, a, ev]) => {
+    Promise.all([
+      getBarriers(),
+      getAlerts('OPEN'),
+      getEvacuations().catch(() => ({ data: { total_weight_kg: 0 } })),
+      getHealth().catch(() => ({ data: null })),
+    ])
+      .then(([b, a, ev, h]) => {
         setBarriers(b.data.data || []);
         setAlerts(a.data.data || []);
         setTotalEvacKg(Number(ev.data.total_weight_kg || 0));
+        setHealth(h.data || null);
         setUpdatedAt(new Date());
         setError('');
       })
@@ -190,6 +197,35 @@ export default function MapPage({ onLogout, user }) {
                 </button>
               );
             })}
+          </section>
+
+          <section className="eco-section" aria-label="Status koneksi sistem">
+            <div style={{ background: 'rgba(15,23,42,0.40)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 12, padding: 13, fontSize: 12 }}>
+              <div style={{ fontWeight: 700, color: '#FFFFFF', marginBottom: 8 }}>
+                <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#10B981', marginRight: 6 }} />
+                Status Broker MQTT
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                <span style={{ color: '#94A3B8' }}>Broker MQTT</span>
+                <span style={{ fontFamily: 'Consolas, monospace', color: '#99F6E4' }}>{health?.mqtt_broker || '—'}</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                <span style={{ color: '#94A3B8' }}>Database</span>
+                <span style={{ fontFamily: 'Consolas, monospace', color: '#99F6E4' }}>{health?.database || '—'}</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                <span style={{ color: '#94A3B8' }}>Node Online</span>
+                <span style={{ fontFamily: 'Consolas, monospace', color: '#10B981' }}>
+                  {barriers.filter((b) => b.connection_status === 'ONLINE').length} / {barriers.length}
+                </span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <span style={{ color: '#94A3B8' }}>Sync Terakhir</span>
+                <span style={{ fontFamily: 'Consolas, monospace', color: '#99F6E4' }}>
+                  {updatedAt ? updatedAt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '—'}
+                </span>
+              </div>
+            </div>
           </section>
         </aside>
 

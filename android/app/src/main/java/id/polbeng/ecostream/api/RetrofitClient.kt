@@ -3,11 +3,14 @@ package id.polbeng.ecostream.api
 import com.google.gson.GsonBuilder
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
+import id.polbeng.ecostream.BuildConfig
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
-    private const val BASE_URL = "http://10.0.2.2:3000/api/"
+    // Default emulator (10.0.2.2). Untuk HP fisik, build dengan:
+    // gradlew assembleDebug -PecoApiUrl=http://<IP-laptop>:3000/api/
+    private val BASE_URL = BuildConfig.API_BASE_URL
 
     private val logging = HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BODY }
     private val client = OkHttpClient.Builder().addInterceptor(logging).build()

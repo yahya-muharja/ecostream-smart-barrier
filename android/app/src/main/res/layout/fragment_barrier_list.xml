@@ -7,21 +7,11 @@
     android:orientation="vertical">
 
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="14dp"
-        android:text="Beranda Petugas"
-        android:textColor="#1E3A5F"
-        android:textSize="20sp"
-        android:textStyle="bold" />
-
-    <TextView
         android:id="@+id/tvGreetingSub"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="2dp"
+        android:layout_marginTop="14dp"
         android:text="Halo, Petugas • Regu Kanal Bengkalis • LIVE 15m"
         android:textColor="#64748B"
         android:textSize="12sp" />

@@ -19,6 +19,7 @@ import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.LineData
 import com.github.mikephil.charting.data.LineDataSet
 import com.github.mikephil.charting.formatter.ValueFormatter
+import id.polbeng.ecostream.R
 import id.polbeng.ecostream.databinding.FragmentDetailBinding
 import id.polbeng.ecostream.model.BarrierDetail
 import id.polbeng.ecostream.model.Telemetry
@@ -137,7 +138,7 @@ class DetailFragment : Fragment() {
             setMultiTouchControls(false)
             isHorizontalMapRepetitionEnabled = false
             isVerticalMapRepetitionEnabled = false
-            controller.setZoom(15.0)
+            controller.setZoom(16.0)
             controller.setCenter(GeoPoint(currentLat, currentLon))
         }
     }
@@ -162,6 +163,10 @@ class DetailFragment : Fragment() {
         marker.title = barrier.device_id
         marker.snippet = "${barrier.location_name ?: ""} • ${barrier.capacity_percent}%"
         marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+        marker.icon = androidx.core.content.ContextCompat.getDrawable(
+            requireContext(),
+            R.drawable.ic_map_pin
+        )
         binding.mapPreview.overlays.add(marker)
 
         binding.mapPreview.controller.setCenter(center)
@@ -283,6 +288,6 @@ class DetailFragment : Fragment() {
     private fun statusColor(s: String): Int = when (s) {
         "NORMAL" -> Color.parseColor("#10B981")
         "WARNING" -> Color.parseColor("#F59E0B")
-        else -> Color.parseColor("#EF4444")
+        else -> Color.parseColor("#DC2626")
     }
 }
