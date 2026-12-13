@@ -72,6 +72,9 @@ export default function AlertsPage() {
             </div>
             <span className="badge b-navy">Sumber: tabel alerts &bull; MQTT QoS 2 &amp; LWT</span>
           </div>
+          <p style={{ margin: '-6px 0 14px', fontSize: 12, color: '#64748B' }}>
+            OPEN = belum ditangani petugas &bull; ACKNOWLEDGED = sedang ditangani &bull; RESOLVED = selesai dan terverifikasi.
+          </p>
 
           {error && <div className="eco-notice" style={{ background: '#FEE2E2', color: '#991B1B' }}>{error}</div>}
 

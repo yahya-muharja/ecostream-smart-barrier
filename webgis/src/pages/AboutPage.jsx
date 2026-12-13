@@ -29,7 +29,12 @@ export default function AboutPage() {
         <div className="eco-detail-inner" style={{ maxWidth: 720, textAlign: 'center' }}>
 
           <div style={{ marginBottom: 24 }}>
-            <Logo size={120} style={{ margin: '0 auto 16px' }} />
+            <img
+              src="/logo-wordmark.svg"
+              alt="Logo EcoStream"
+              width={300}
+              style={{ maxWidth: '80%', height: 'auto', margin: '0 auto 16px', display: 'block' }}
+            />
             <h2 style={{ margin: '0 0 8px', color: '#1E3A5F', fontSize: 28 }}>EcoStream</h2>
             <p style={{ margin: 0, color: '#64748B', fontSize: 15 }}>
               Smart Trash Barrier IoT — Monitoring Kapasitas Real-time
