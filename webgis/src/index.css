@@ -11,7 +11,7 @@ body,
 }
 
 body {
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Poppins', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   background: #f8fafc;
   color: #0f172a;
   -webkit-font-smoothing: antialiased;
@@ -642,6 +642,19 @@ table.eco-tbl td { padding: 11px 14px; border-bottom: 1px solid #f1f5f9; vertica
   }
 }
 
+.eco-maincol {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+}
+
+.eco-maincol .eco-kpi-grid {
+  padding: 14px 20px 12px;
+}
+
 /* ---------- aksesibilitas (Better Design review) ---------- */
 button,
 input,
@@ -698,5 +711,42 @@ textarea:focus-visible,
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- kedalaman kartu & header mobile ---------- */
+.eco-panel,
+.eco-kpi,
+.eco-card {
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+}
+
+.eco-device {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.eco-submit {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+}
+
+@media (max-width: 900px) {
+  .eco-maincol {
+    order: 1;
+    flex: 0 0 auto;
+  }
+
+  .eco-main {
+    order: 0;
+    height: 44dvh;
+    flex: none;
+  }
+
+  .eco-maincol .eco-kpi-grid {
+    padding: 12px 12px 8px;
+  }
+
+  .eco-header-right {
+    max-width: 100%;
+    flex-wrap: wrap;
   }
 }

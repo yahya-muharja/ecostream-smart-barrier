@@ -75,14 +75,6 @@
         </LinearLayout>
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="Dosen Pengampu\nMuhammad Ridho Nosa, S.T., M.Kom. (NIP: 199412102025211053)\nMata Kuliah Pemrograman Mobile II &amp; MPPL • TA 2026/2027"
-            android:textColor="#334155"
-            android:textSize="13sp" />
-
-        <TextView
             android:id="@+id/tvGithubLink"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -52,7 +52,6 @@ export default function LoginPage() {
 
         <div className="eco-login-foot">
           <span>Kelompok 1 D4 RPL &mdash; Politeknik Negeri Bengkalis (TA 2026/2027)</span>
-          <span>WBS 1.2.3 &bull; Prototype v1.0</span>
         </div>
       </section>
 
@@ -61,7 +60,7 @@ export default function LoginPage() {
           <span className="eco-login-tag">PORTAL OPERATOR DLH (JWT AUTH)</span>
           <h2>Masuk ke Dashboard WebGIS</h2>
           <p className="eco-login-sub">
-            Gunakan akun terdaftar pada tabel <code>users</code> (role: <b>ADMIN_DLH</b>).
+            Gunakan akun dinas Anda (role: <b>ADMIN_DLH</b>).
           </p>
 
           <form onSubmit={handleSubmit}>
@@ -112,10 +111,7 @@ export default function LoginPage() {
           </form>
 
           <div className="eco-login-meta">
-            <b>Keamanan &amp; Kontrak API (WBS 1.2.2 / 1.2.5):</b><br />
-            Autentikasi via <code>POST /api/auth/login</code> (bcrypt + JWT HS256).
-            Telemetri dan LWT status perangkat melalui broker MQTT.
-            <br />Akun demo: <code>admin.dlh@bengkaliskab.go.id / EcoStream#2026</code>
+            Akun demo: <code>admin.dlh@bengkaliskab.go.id / EcoStream#2026</code>
           </div>
         </div>
       </section>

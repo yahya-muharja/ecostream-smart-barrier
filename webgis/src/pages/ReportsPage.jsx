@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getEvacuations } from '../api/endpoints';
+import { useAuth } from '../contexts/AuthContext';
 import Logo from '../components/Logo';
 
 const fmtDt = (v) => (v ? new Date(v).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-');
 
 export default function ReportsPage() {
   const navigate = useNavigate();
+  const { logout } = useAuth();
   const [rows, setRows] = useState([]);
   const [totalKg, setTotalKg] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -45,6 +47,7 @@ export default function ReportsPage() {
           <button className="eco-btn" onClick={() => navigate('/alerts')}>Pusat Peringatan</button>
           <button className="eco-btn eco-nav-btn is-active" onClick={() => navigate('/reports')}>Laporan Evakuasi</button>
           <button className="eco-btn" onClick={() => navigate('/about')}>Tentang</button>
+          <button className="eco-btn" onClick={logout}>Keluar</button>
         </div>
       </header>
 
@@ -73,7 +76,6 @@ export default function ReportsPage() {
           <section className="eco-panel" style={{ padding: 0, overflow: 'hidden' }}>
             <div className="eco-panel-head">
               <h2 style={{ margin: 0 }}>Tabel Riwayat Evakuasi Petugas Lapangan</h2>
-              <span style={{ fontSize: 12, color: '#64748B' }}>GET /api/evacuations</span>
             </div>
             <div className="eco-table-wrap">
               <table className="eco-tbl">

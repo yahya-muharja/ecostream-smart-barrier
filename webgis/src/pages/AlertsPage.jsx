@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getAllAlerts, patchAlert } from '../api/endpoints';
+import { useAuth } from '../contexts/AuthContext';
 import StatusBadge from '../components/StatusBadge';
 import Logo from '../components/Logo';
 
@@ -14,6 +15,7 @@ function Badge({ kind, children }) {
 
 export default function AlertsPage() {
   const navigate = useNavigate();
+  const { logout } = useAuth();
   const [alerts, setAlerts] = useState([]);
   const [filter, setFilter] = useState('ALL');
   const [loading, setLoading] = useState(true);
@@ -59,6 +61,7 @@ export default function AlertsPage() {
           </button>
           <button className="eco-btn" onClick={() => navigate('/reports')}>Laporan Evakuasi</button>
           <button className="eco-btn" onClick={() => navigate('/about')}>Tentang</button>
+          <button className="eco-btn" onClick={logout}>Keluar</button>
         </div>
       </header>
 
@@ -70,7 +73,6 @@ export default function AlertsPage() {
                 <button key={k} className={`eco-tab-btn${filter === k ? ' active' : ''}`} onClick={() => setFilter(k)}>{label}</button>
               ))}
             </div>
-            <span className="badge b-navy">Sumber: tabel alerts &bull; MQTT QoS 2 &amp; LWT</span>
           </div>
           <p style={{ margin: '-6px 0 14px', fontSize: 12, color: '#64748B' }}>
             OPEN = belum ditangani petugas &bull; ACKNOWLEDGED = sedang ditangani &bull; RESOLVED = selesai dan terverifikasi.

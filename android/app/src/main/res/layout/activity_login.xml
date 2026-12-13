@@ -150,7 +150,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:gravity="center"
-                android:text="Min. Android 7.0 (API 24) • Material 3 • WBS 1.2.4\nDemo: petugas1@bengkaliskab.go.id / EcoStream#2026"
+                android:text="Min. Android 7.0 (API 24) • Material 3\nDemo: petugas1@bengkaliskab.go.id / EcoStream#2026"
                 android:textColor="#64748B"
                 android:textSize="11sp" />
         </LinearLayout>

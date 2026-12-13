@@ -22,6 +22,9 @@ export default function AboutPage() {
           <button className="eco-btn" onClick={goBack}>
             &larr; Kembali
           </button>
+          <button className="eco-btn" onClick={logout}>
+            Keluar
+          </button>
         </div>
       </header>
 
@@ -81,15 +84,6 @@ export default function AboutPage() {
                 </div>
               ))}
             </div>
-          </section>
-
-          <section className="eco-panel" style={{ textAlign: 'left', marginBottom: 20 }}>
-            <h3 style={{ margin: '0 0 12px', color: '#1E3A5F', textAlign: 'center' }}>Pembimbing</h3>
-            <p style={{ margin: 0, color: '#334155', fontSize: 14 }}>
-              <strong>Muhammad Ridho Nosa, S.T., M.Kom.</strong><br />
-              NIP: 199412102025211053<br />
-              Dosen Pengampu Mata Kuliah Pemrograman Mobile II &amp; Manajemen Proyek Perangkat Lunak
-            </p>
           </section>
 
           <section className="eco-panel" style={{ textAlign: 'left' }}>

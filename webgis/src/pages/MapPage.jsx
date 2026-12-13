@@ -110,31 +110,6 @@ export default function MapPage({ onLogout, user }) {
         </div>
       )}
 
-      <div className="eco-kpi-grid">
-        <div className="eco-kpi" style={{ '--accent': '#0D9488' }}>
-          <div className="eco-kpi-label">Node Barrier Aktif (LWT)</div>
-          <div className="eco-kpi-val">{barriers.filter((b) => b.connection_status === 'ONLINE').length} / {barriers.length}</div>
-          <div className="eco-kpi-sub">Panel Surya 10 Wp &bull; Siklus 15 menit</div>
-        </div>
-        <div className="eco-kpi" style={{ '--accent': '#EF4444' }}>
-          <div className="eco-kpi-label">Status Kritis (&ge; 80%)</div>
-          <div className="eco-kpi-val" style={{ color: '#DC2626' }}>
-            {barriers.filter((b) => b.capacity_status === 'CRITICAL').length} Node
-          </div>
-          <div className="eco-kpi-sub">{barriers.filter((b) => b.capacity_status === 'CRITICAL').map((b) => b.device_id).join(', ') || 'Tidak ada node kritis'}</div>
-        </div>
-        <div className="eco-kpi" style={{ '--accent': '#F59E0B' }}>
-          <div className="eco-kpi-label">Peringatan Terbuka (OPEN)</div>
-          <div className="eco-kpi-val" style={{ color: '#D97706' }}>{alerts.length} Alert</div>
-          <div className="eco-kpi-sub">Klik kartu alert untuk membuka detail unit</div>
-        </div>
-        <div className="eco-kpi" style={{ '--accent': '#10B981' }}>
-          <div className="eco-kpi-label">Total Sampah Terevakuasi</div>
-          <div className="eco-kpi-val">{totalEvacKg.toFixed(1).replace('.', ',')} kg</div>
-          <div className="eco-kpi-sub">Dari seluruh laporan K3 petugas</div>
-        </div>
-      </div>
-
       <div className="eco-body">
         <aside className="eco-sidebar">
           <section className="eco-section">
@@ -229,9 +204,36 @@ export default function MapPage({ onLogout, user }) {
           </section>
         </aside>
 
-        <main className="eco-main">
+        <div className="eco-maincol">
+<div className="eco-kpi-grid">
+        <div className="eco-kpi" style={{ '--accent': '#0D9488' }}>
+          <div className="eco-kpi-label">Node Barrier Aktif (LWT)</div>
+          <div className="eco-kpi-val">{barriers.filter((b) => b.connection_status === 'ONLINE').length} / {barriers.length}</div>
+          <div className="eco-kpi-sub">Panel Surya 10 Wp &bull; Siklus 15 menit</div>
+        </div>
+        <div className="eco-kpi" style={{ '--accent': '#EF4444' }}>
+          <div className="eco-kpi-label">Status Kritis (&ge; 80%)</div>
+          <div className="eco-kpi-val" style={{ color: '#DC2626' }}>
+            {barriers.filter((b) => b.capacity_status === 'CRITICAL').length} Node
+          </div>
+          <div className="eco-kpi-sub">{barriers.filter((b) => b.capacity_status === 'CRITICAL').map((b) => b.device_id).join(', ') || 'Tidak ada node kritis'}</div>
+        </div>
+        <div className="eco-kpi" style={{ '--accent': '#F59E0B' }}>
+          <div className="eco-kpi-label">Peringatan Terbuka (OPEN)</div>
+          <div className="eco-kpi-val" style={{ color: '#D97706' }}>{alerts.length} Alert</div>
+          <div className="eco-kpi-sub">Klik kartu alert untuk membuka detail unit</div>
+        </div>
+        <div className="eco-kpi" style={{ '--accent': '#10B981' }}>
+          <div className="eco-kpi-label">Total Sampah Terevakuasi</div>
+          <div className="eco-kpi-val">{totalEvacKg.toFixed(1).replace('.', ',')} kg</div>
+          <div className="eco-kpi-sub">Dari seluruh laporan K3 petugas</div>
+        </div>
+      </div>
+
+              <main className="eco-main">
           <MapView barriers={barriers} onBarrierClick={(id) => navigate(`/barrier/${id}`)} />
         </main>
+        </div>
       </div>
     </div>
   );

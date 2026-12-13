@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
 import { getBarrier, getTelemetry, getAlerts, getBarriers, postEvacuation } from '../api/endpoints';
 import TelemetryChart from '../components/TelemetryChart';
 import StatusBadge from '../components/StatusBadge';
@@ -32,6 +33,7 @@ const fmtDay = (v) => {
 export default function DetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
   const [barrier, setBarrier] = useState(null);
   const [allBarriers, setAllBarriers] = useState([]);
@@ -146,6 +148,9 @@ export default function DetailPage() {
           <button className="eco-btn" onClick={() => navigate('/')}>
             &larr; Kembali ke Peta
           </button>
+          <button className="eco-btn" onClick={logout}>
+            Keluar
+          </button>
         </div>
       </header>
 
@@ -252,8 +257,7 @@ export default function DetailPage() {
             <section className="eco-panel" style={{ marginBottom: 0 }}>
               <h2>Grafik Tren Kapasitas &amp; Massa 24 Jam</h2>
               <p className="eco-panel-note" style={{ color: '#64748B' }}>
-                Garis teal = kapasitas (%). Garis navy putus-putus = estimasi massa (kg, diskala ke 20 kg).
-                Garis putus-putus kuning/merah = ambang WARNING 60% dan CRITICAL 80%.
+                Garis teal: kapasitas. Garis navy putus-putus: massa. Ambang 60% dan 80%.
               </p>
               <div className="eco-chart">
                 <TelemetryChart data={telemetry} />
@@ -269,7 +273,6 @@ export default function DetailPage() {
                 <div className="eco-kv-row"><span className="k">Device ID</span><span className="v">{barrier.device_id}</span></div>
                 <div className="eco-kv-row"><span className="k">Segmen Kanal</span><span className="v">{barrier.river_segment || '—'}</span></div>
                 <div className="eco-kv-row"><span className="k">Lokasi</span><span className="v">{barrier.location_name || '—'}</span></div>
-                <div className="eco-kv-row"><span className="k">Topik Telemetri</span><span className="v" style={{ fontSize: 11 }}>ecostream/device/{barrier.device_id.replace('ECOSTREAM-', '').toLowerCase()}/telemetry</span></div>
                 <div className="eco-kv-row"><span className="k">Mikrokontroler</span><span className="v">ESP32-WROOM-32 (IP65)</span></div>
                 <div className="eco-kv-row"><span className="k">Sensor Ultrasonik</span><span className="v">JSN-SR04T V3.0 (IP67)</span></div>
                 <div className="eco-kv-row"><span className="k">Rangka Mekanik</span><span className="v">V-Shape Pasif 45°–60°</span></div>
