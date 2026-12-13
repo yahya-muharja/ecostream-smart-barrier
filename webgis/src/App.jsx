@@ -3,6 +3,9 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import LoginPage from './pages/LoginPage';
 import MapPage from './pages/MapPage';
 import DetailPage from './pages/DetailPage';
+import AlertsPage from './pages/AlertsPage';
+import ReportsPage from './pages/ReportsPage';
+import AboutPage from './pages/AboutPage';
 
 function Shell() {
   const { user, loading, logout } = useAuth();
@@ -15,6 +18,7 @@ function Shell() {
     return (
       <Routes>
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     );
@@ -24,6 +28,9 @@ function Shell() {
     <Routes>
       <Route path="/" element={<MapPage onLogout={logout} user={user} />} />
       <Route path="/barrier/:id" element={<DetailPage />} />
+      <Route path="/alerts" element={<AlertsPage />} />
+      <Route path="/reports" element={<ReportsPage />} />
+      <Route path="/about" element={<AboutPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

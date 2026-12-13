@@ -68,6 +68,19 @@ export default function TelemetryChart({ data = [] }) {
         pointHoverRadius: 4,
         borderWidth: 2,
       },
+      {
+        label: 'Estimasi Massa (kg)',
+        // Diskalakan ke sumbu 0-100 (20 kg = 100%) agar bisa satu grafik.
+        data: data.map((d) => Math.min(100, (Number(d.weight_kg || 0) / 20) * 100)),
+        borderColor: '#1E3A5F',
+        backgroundColor: 'transparent',
+        fill: false,
+        tension: 0.2,
+        pointRadius: 0,
+        pointHoverRadius: 4,
+        borderWidth: 2,
+        borderDash: [5, 3],
+      },
     ],
   };
 
@@ -75,7 +88,11 @@ export default function TelemetryChart({ data = [] }) {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
-      legend: { display: false },
+      legend: {
+        display: true,
+        position: 'bottom',
+        labels: { color: '#64748B', usePointStyle: true, boxWidth: 8, font: { size: 11 } },
+      },
       tooltip: {
         backgroundColor: '#1E3A5F',
         titleColor: '#FFFFFF',
@@ -83,7 +100,7 @@ export default function TelemetryChart({ data = [] }) {
         padding: 12,
         displayColors: false,
         callbacks: {
-          label: (item) => `Kapasitas ${item.parsed.y}%`,
+          label: (item) => (item.datasetIndex === 0 ? `Kapasitas ${item.parsed.y}%` : `Massa ±${((item.parsed.y / 100) * 20).toFixed(1)} kg`),
         },
       },
     },

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getBarriers, getAlerts } from '../api/endpoints';
+import { getBarriers, getAlerts, getEvacuations } from '../api/endpoints';
 import MapView from '../components/MapView';
 import StatusBadge from '../components/StatusBadge';
 import Logo from '../components/Logo';
@@ -11,13 +11,15 @@ export default function MapPage({ onLogout, user }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [updatedAt, setUpdatedAt] = useState(null);
+  const [totalEvacKg, setTotalEvacKg] = useState(0);
   const navigate = useNavigate();
 
   const load = useCallback(() => {
-    Promise.all([getBarriers(), getAlerts('OPEN')])
-      .then(([b, a]) => {
+    Promise.all([getBarriers(), getAlerts('OPEN'), getEvacuations().catch(() => ({ data: { total_weight_kg: 0 } }))])
+      .then(([b, a, ev]) => {
         setBarriers(b.data.data || []);
         setAlerts(a.data.data || []);
+        setTotalEvacKg(Number(ev.data.total_weight_kg || 0));
         setUpdatedAt(new Date());
         setError('');
       })
@@ -76,6 +78,19 @@ export default function MapPage({ onLogout, user }) {
           <span className="eco-user">
             {user?.full_name} &middot; {user?.role}
           </span>
+          <button className="eco-btn eco-nav-btn is-active" onClick={() => navigate('/')}>
+            Peta &amp; Ringkasan
+          </button>
+          <button className="eco-btn eco-nav-btn" onClick={() => navigate('/alerts')}>
+            Pusat Peringatan
+            {alerts.length > 0 && <span className="eco-nav-badge">{alerts.length}</span>}
+          </button>
+          <button className="eco-btn eco-nav-btn" onClick={() => navigate('/reports')}>
+            Laporan Evakuasi
+          </button>
+          <button className="eco-btn" onClick={() => navigate('/about')}>
+            Tentang
+          </button>
           <button className="eco-btn" onClick={onLogout}>
             Keluar
           </button>
@@ -87,6 +102,31 @@ export default function MapPage({ onLogout, user }) {
           {error}
         </div>
       )}
+
+      <div className="eco-kpi-grid">
+        <div className="eco-kpi" style={{ '--accent': '#0D9488' }}>
+          <div className="eco-kpi-label">Node Barrier Aktif (LWT)</div>
+          <div className="eco-kpi-val">{barriers.filter((b) => b.connection_status === 'ONLINE').length} / {barriers.length}</div>
+          <div className="eco-kpi-sub">Panel Surya 10 Wp &bull; Siklus 15 menit</div>
+        </div>
+        <div className="eco-kpi" style={{ '--accent': '#EF4444' }}>
+          <div className="eco-kpi-label">Status Kritis (&ge; 80%)</div>
+          <div className="eco-kpi-val" style={{ color: '#DC2626' }}>
+            {barriers.filter((b) => b.capacity_status === 'CRITICAL').length} Node
+          </div>
+          <div className="eco-kpi-sub">{barriers.filter((b) => b.capacity_status === 'CRITICAL').map((b) => b.device_id).join(', ') || 'Tidak ada node kritis'}</div>
+        </div>
+        <div className="eco-kpi" style={{ '--accent': '#F59E0B' }}>
+          <div className="eco-kpi-label">Peringatan Terbuka (OPEN)</div>
+          <div className="eco-kpi-val" style={{ color: '#D97706' }}>{alerts.length} Alert</div>
+          <div className="eco-kpi-sub">Klik kartu alert untuk membuka detail unit</div>
+        </div>
+        <div className="eco-kpi" style={{ '--accent': '#10B981' }}>
+          <div className="eco-kpi-label">Total Sampah Terevakuasi</div>
+          <div className="eco-kpi-val">{totalEvacKg.toFixed(1).replace('.', ',')} kg</div>
+          <div className="eco-kpi-sub">Dari seluruh laporan K3 petugas</div>
+        </div>
+      </div>
 
       <div className="eco-body">
         <aside className="eco-sidebar">
@@ -124,23 +164,32 @@ export default function MapPage({ onLogout, user }) {
           </section>
 
           <section className="eco-section">
-            <h2>Titik Barrier ({barriers.length})</h2>
-            {barriers.map((b) => (
-              <button
-                key={b.device_id}
-                className="eco-device"
-                onClick={() => navigate(`/barrier/${b.device_id}`)}
-              >
-                <span className="eco-device-top">
-                  <span className="eco-device-name">{b.device_id}</span>
-                  <StatusBadge status={b.capacity_status} />
-                </span>
-                <span className="eco-device-meta">
-                  {b.location_name || 'Barrier IoT'} &middot; {b.capacity_percent}% &middot;{' '}
-                  {b.connection_status}
-                </span>
-              </button>
-            ))}
+            <h2>Daftar Unit Smart Barrier ({barriers.length})</h2>
+            {barriers.map((b) => {
+              const barColor = b.capacity_status === 'CRITICAL' ? '#EF4444' : b.capacity_status === 'WARNING' ? '#F59E0B' : '#10B981';
+              return (
+                <button
+                  key={b.device_id}
+                  className="eco-device"
+                  style={{ borderLeftColor: barColor }}
+                  onClick={() => navigate(`/barrier/${b.device_id}`)}
+                >
+                  <span className="eco-device-top">
+                    <span className="eco-device-name">{b.device_id}</span>
+                    <StatusBadge status={b.capacity_status} />
+                  </span>
+                  <span className="eco-device-meta">{b.location_name || 'Barrier IoT'}</span>
+                  <span className="eco-cap-bar">
+                    <span className="eco-cap-fill" style={{ width: `${Math.min(100, b.capacity_percent || 0)}%`, background: barColor, display: 'block' }} />
+                  </span>
+                  <span className="eco-device-metrics">
+                    <span>Isi: <b>{b.capacity_percent}%</b></span>
+                    <span>Beban: <b>{Number(b.weight_kg || 0).toFixed(1)} kg</b></span>
+                    <span>Batt: <b>{b.battery_percent ?? '—'}%</b></span>
+                  </span>
+                </button>
+              );
+            })}
           </section>
         </aside>
 

@@ -22,6 +22,7 @@ class BarrierListActivity : AppCompatActivity() {
             supportFragmentManager.findFragmentById(R.id.navHost) as NavHostFragment
         val navController = navHost.navController
         binding.toolbar.setupWithNavController(navController)
+        binding.bottomNav.setupWithNavController(navController)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.setDisplayShowHomeEnabled(true)

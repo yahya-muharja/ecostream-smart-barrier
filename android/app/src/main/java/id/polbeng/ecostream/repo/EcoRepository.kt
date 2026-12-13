@@ -41,6 +41,18 @@ class EcoRepository(private val tokenManager: TokenManager) {
         res.body()?.data ?: emptyList()
     }
 
+    suspend fun getAllAlerts(): Result<List<Alert>> = runCatching {
+        val res = api.getAllAlerts(authHeader)
+        require(res.isSuccessful) { "Gagal memuat alert (${res.code()})" }
+        res.body()?.data ?: emptyList()
+    }
+
+    suspend fun patchAlert(alertId: String, status: String): Result<Alert> = runCatching {
+        val res = api.patchAlert(alertId, authHeader, AlertPatchRequest(status))
+        require(res.isSuccessful) { "Gagal memperbarui alert (${res.code()})" }
+        res.body()?.data ?: error("Respons alert kosong")
+    }
+
     suspend fun postEvacuation(req: EvacuationRequest): Result<EvacuationResponse> = runCatching {
         val res = api.postEvacuation(authHeader, req)
         require(res.isSuccessful) { "Gagal mengirim evakuasi (${res.code()})" }

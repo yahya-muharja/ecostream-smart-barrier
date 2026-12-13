@@ -16,6 +16,10 @@ export const getEvacuations = () => api.get('/evacuations');
 
 export const getAlerts = (status = 'OPEN') => api.get('/alerts', { params: { status } });
 
+export const getAllAlerts = () => api.get('/alerts');
+
+export const patchAlert = (alertId, status) => api.patch(`/alerts/${alertId}`, { status });
+
 export const postCommand = (id, command) =>
   api.post(`/barriers/${id}/cmd`, { command });
 

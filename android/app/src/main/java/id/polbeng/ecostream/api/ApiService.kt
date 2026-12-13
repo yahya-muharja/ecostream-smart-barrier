@@ -30,6 +30,18 @@ interface ApiService {
         @Header("Authorization") auth: String
     ): Response<AlertListResponse>
 
+    @GET("alerts")
+    suspend fun getAllAlerts(
+        @Header("Authorization") auth: String
+    ): Response<AlertListResponse>
+
+    @PATCH("alerts/{id}")
+    suspend fun patchAlert(
+        @Path("id") id: String,
+        @Header("Authorization") auth: String,
+        @Body body: AlertPatchRequest
+    ): Response<AlertPatchResponse>
+
     @POST("evacuations")
     suspend fun postEvacuation(
         @Header("Authorization") auth: String,

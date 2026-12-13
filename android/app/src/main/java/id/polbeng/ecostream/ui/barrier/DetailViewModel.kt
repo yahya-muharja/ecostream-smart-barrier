@@ -28,7 +28,8 @@ class DetailViewModel(private val repo: EcoRepository) : ViewModel() {
         data class Success(
             val barrier: BarrierDetail,
             val telemetry: List<Telemetry>,
-            val hasOpenAlert: Boolean
+            val hasOpenAlert: Boolean,
+            val alertId: String? = null
         ) : DetailState
         data class Error(val message: String) : DetailState
     }
@@ -51,7 +52,7 @@ class DetailViewModel(private val repo: EcoRepository) : ViewModel() {
             }
             openAlertId = repo.getOpenAlerts().getOrNull()
                 ?.firstOrNull { it.device_id == deviceId }?.alert_id
-            _state.value = DetailState.Success(barrier, telemetry, openAlertId != null)
+            _state.value = DetailState.Success(barrier, telemetry, openAlertId != null, openAlertId)
         }
     }
 
@@ -76,7 +77,7 @@ class DetailViewModel(private val repo: EcoRepository) : ViewModel() {
                     collected_weight_kg = weight,
                     before_capacity_pct = before,
                     after_capacity_pct = after,
-                    photo_url = "https://cdn.ecostream-bengkalis.id/evac/android_demo.jpg",
+                    photo_url = "https://cdn.ecostream-bengkalis.id/evac/${deviceId.lowercase()}.jpg",
                     notes = notes
                 )
             ).onSuccess {

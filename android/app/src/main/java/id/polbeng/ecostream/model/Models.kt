@@ -35,6 +35,9 @@ data class Barrier(
     val geofence_radius_m: Int = 0,
     val weight_kg: Double? = null,
     val battery_percent: Int? = null,
+    @SerializedName("battery_voltage") val batteryVoltage: Double? = null,
+    @SerializedName("drift_distance_m") val driftDistanceM: Double? = null,
+    @SerializedName("trash_distance_cm") val trashDistanceCm: Double? = null,
     val open_alert_count: Int = 0
 ) {
     val latitude: Double get() = currentLatitude ?: latHome
@@ -62,11 +65,19 @@ data class AlertListResponse(val count: Int = 0, val data: List<Alert> = emptyLi
 data class Alert(
     val alert_id: String,
     val device_id: String,
+    val triggered_at: String? = null,
     val alert_type: String? = null,
     val severity: String? = null,
+    val trigger_value: String? = null,
+    val action_required: String? = null,
+    val location_name: String? = null,
     val status: String = "OPEN",
     val created_at: String? = null
 )
+
+data class AlertPatchRequest(val status: String)
+
+data class AlertPatchResponse(val data: Alert? = null)
 
 data class EvacuationRequest(
     val device_id: String,

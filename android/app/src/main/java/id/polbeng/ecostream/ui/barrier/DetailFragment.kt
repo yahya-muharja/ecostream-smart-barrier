@@ -1,6 +1,9 @@
 package id.polbeng.ecostream.ui.barrier
 
+import android.content.Intent
 import android.graphics.Color
+import android.graphics.DashPathEffect
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -22,6 +25,9 @@ import id.polbeng.ecostream.model.Telemetry
 import id.polbeng.ecostream.repo.EcoRepository
 import id.polbeng.ecostream.util.TokenManager
 import kotlinx.coroutines.launch
+import org.osmdroid.util.GeoPoint
+import org.osmdroid.views.overlay.Marker
+import org.osmdroid.views.overlay.Polygon
 import java.text.SimpleDateFormat
 import java.util.Locale
 
@@ -32,6 +38,8 @@ class DetailFragment : Fragment() {
 
     private var labels: List<String> = emptyList()
     private var hasOpenAlert: Boolean = false
+    private var currentLat: Double = 1.48275
+    private var currentLon: Double = 102.1384
 
     private val deviceId: String by lazy {
         requireArguments().getString("deviceId") ?: ""
@@ -53,8 +61,20 @@ class DetailFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupChart()
+        setupMap()
 
         binding.btnEvacuate.setOnClickListener { submit() }
+        binding.btnOpenMaps.setOnClickListener {
+            val url = "https://www.google.com/maps/search/?api=1&query=$currentLat,$currentLon"
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        }
+        binding.btnStartEvacForm.setOnClickListener {
+            binding.layoutEvacCard.post {
+                (binding.root as? androidx.core.widget.NestedScrollView)
+                    ?.smoothScrollTo(0, binding.layoutEvacCard.top)
+                binding.etWeight.requestFocus()
+            }
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -62,7 +82,7 @@ class DetailFragment : Fragment() {
                     viewModel.state.collect { state ->
                         when (state) {
                             is DetailViewModel.DetailState.Success ->
-                                bind(state.barrier, state.telemetry, state.hasOpenAlert)
+                                bind(state.barrier, state.telemetry, state.hasOpenAlert, state.alertId)
                             is DetailViewModel.DetailState.Error ->
                                 Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
                             DetailViewModel.DetailState.Loading -> Unit
@@ -95,9 +115,57 @@ class DetailFragment : Fragment() {
         viewModel.load(deviceId)
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (_binding != null) binding.mapPreview.onResume()
+    }
+
+    override fun onPause() {
+        if (_binding != null) binding.mapPreview.onPause()
+        super.onPause()
+    }
+
     override fun onDestroyView() {
+        if (_binding != null) binding.mapPreview.onDetach()
         super.onDestroyView()
         _binding = null
+    }
+
+    private fun setupMap() {
+        binding.mapPreview.apply {
+            setTileSource(org.osmdroid.tileprovider.tilesource.TileSourceFactory.MAPNIK)
+            setMultiTouchControls(false)
+            isHorizontalMapRepetitionEnabled = false
+            isVerticalMapRepetitionEnabled = false
+            controller.setZoom(15.0)
+            controller.setCenter(GeoPoint(currentLat, currentLon))
+        }
+    }
+
+    private fun updateMap(barrier: BarrierDetail) {
+        val center = GeoPoint(barrier.latitude, barrier.longitude)
+        currentLat = barrier.latitude
+        currentLon = barrier.longitude
+        binding.mapPreview.overlays.clear()
+
+        val zone = Polygon(binding.mapPreview)
+        zone.points = Polygon.pointsAsCircle(center, (barrier.geofence_radius_m.takeIf { it > 0 } ?: 25).toDouble())
+        zone.fillPaint.alpha = 45
+        zone.fillPaint.color = statusColor(barrier.capacity_status)
+        zone.outlinePaint.color = statusColor(barrier.capacity_status)
+        zone.outlinePaint.strokeWidth = 2f
+        zone.outlinePaint.pathEffect = DashPathEffect(floatArrayOf(10f, 10f), 0f)
+        binding.mapPreview.overlays.add(zone)
+
+        val marker = Marker(binding.mapPreview)
+        marker.position = center
+        marker.title = barrier.device_id
+        marker.snippet = "${barrier.location_name ?: ""} • ${barrier.capacity_percent}%"
+        marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+        binding.mapPreview.overlays.add(marker)
+
+        binding.mapPreview.controller.setCenter(center)
+        binding.mapPreview.invalidate()
     }
 
     private fun setupChart() {
@@ -128,13 +196,34 @@ class DetailFragment : Fragment() {
         }
     }
 
-    private fun bind(barrier: BarrierDetail, telemetry: List<Telemetry>, openAlert: Boolean) {
+    private fun bind(barrier: BarrierDetail, telemetry: List<Telemetry>, openAlert: Boolean, alertId: String? = null) {
         hasOpenAlert = openAlert
         binding.tvDeviceId.text = barrier.device_id
         binding.tvStatus.text = barrier.capacity_status
         binding.tvStatus.setTextColor(statusColor(barrier.capacity_status))
         binding.tvCapacity.text =
-            "Kapasitas: ${barrier.capacity_percent}% • ${barrier.connection_status}"
+            "${barrier.location_name ?: "Barrier IoT"} • Kapasitas: ${barrier.capacity_percent}% • ${barrier.connection_status}"
+
+        fun comma(v: Double, digits: Int = 1): String =
+            String.format("%.${digits}f", v).replace('.', ',')
+
+        val capColor = statusColor(barrier.capacity_status)
+        binding.tvMetricCap.text = "${comma(barrier.capacity_percent)}%"
+        binding.tvMetricCap.setTextColor(capColor)
+        binding.tvMetricDist.text =
+            "Jarak: ${barrier.trashDistanceCm?.let { comma(it) } ?: "—"} cm"
+        binding.tvMetricWeight.text = "${comma(barrier.weight_kg ?: 0.0, 2)} kg"
+        binding.tvMetricBatt.text =
+            "${barrier.battery_percent ?: "—"}% (${barrier.batteryVoltage?.let { comma(it, 2) } ?: "—"}V)"
+        binding.tvMetricDrift.text = "${comma(barrier.driftDistanceM ?: 0.0, 2)} m"
+
+        binding.tvAlertId.text = if (alertId != null) "Alert OPEN: $alertId" else "Tidak ada alert OPEN untuk unit ini"
+        binding.tvAlertId.setTextColor(if (alertId != null) Color.parseColor("#065F46") else Color.parseColor("#991B1B"))
+        binding.tvPhotoName.text = "evac_${barrier.device_id.lowercase()}.jpg"
+        binding.tvPhotoGeo.text =
+            "Geotag: ${comma(barrier.latitude, 5)}, ${comma(barrier.longitude, 5)} • Zona K3 Darat"
+
+        updateMap(barrier)
 
         if (binding.etBefore.text.isNullOrBlank()) {
             binding.etBefore.setText(barrier.capacity_percent.toString())

@@ -1,0 +1,104 @@
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { getEvacuations } from '../api/endpoints';
+import Logo from '../components/Logo';
+
+const fmtDt = (v) => (v ? new Date(v).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-');
+
+export default function ReportsPage() {
+  const navigate = useNavigate();
+  const [rows, setRows] = useState([]);
+  const [totalKg, setTotalKg] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    getEvacuations()
+      .then((r) => { setRows(r.data.data || []); setTotalKg(Number(r.data.total_weight_kg || 0)); })
+      .catch(() => setError('Gagal memuat laporan evakuasi'))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const avgDrop = rows.length
+    ? Math.round(rows.reduce((s, r) => s + (Number(r.before_capacity_pct || 0) - Number(r.after_capacity_pct || 0)), 0) / rows.length)
+    : 0;
+
+  const exportCsv = () => {
+    const head = 'report_id,evacuated_at,device_id,location_name,officer_name,collected_weight_kg,before_capacity_pct,after_capacity_pct,alert_id,photo_url\n';
+    const body = rows.map((r) => [r.report_id, r.evacuated_at, r.device_id, r.location_name || '', r.officer_name || '', r.collected_weight_kg, r.before_capacity_pct, r.after_capacity_pct, r.alert_id || '', r.photo_url || ''].map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([head + body], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'laporan_evakuasi_ecostream.csv'; a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="eco-shell">
+      <header className="eco-header">
+        <div className="eco-brand">
+          <Logo size={36} />
+          <div><h1>EcoStream</h1><p>WebGIS DLH Bengkalis</p></div>
+        </div>
+        <div className="eco-header-right">
+          <button className="eco-btn" onClick={() => navigate('/')}>Peta &amp; Ringkasan</button>
+          <button className="eco-btn" onClick={() => navigate('/alerts')}>Pusat Peringatan</button>
+          <button className="eco-btn eco-nav-btn is-active" onClick={() => navigate('/reports')}>Laporan Evakuasi</button>
+          <button className="eco-btn" onClick={() => navigate('/about')}>Tentang</button>
+        </div>
+      </header>
+
+      <main className="eco-page">
+        <div className="eco-page-inner">
+          <div className="eco-toolbar-row">
+            <div>
+              <div style={{ fontSize: 14, fontWeight: 700, color: '#1E3A5F' }}>Arsip Bukti Evakuasi Darat K3 &amp; Rekap Tonase DLH</div>
+              <div style={{ fontSize: 12, color: '#64748B' }}>Data real-time dari aplikasi Android petugas (<code>evacuation_reports</code>)</div>
+            </div>
+            <div style={{ display: 'flex', gap: 10 }}>
+              <button className="eco-btn-sm" style={{ background: '#0D9488', color: '#fff', padding: '8px 14px' }} onClick={exportCsv} disabled={!rows.length}>⇓ Ekspor CSV (Rekap DLH)</button>
+              <button className="eco-btn" onClick={() => window.print()}>Cetak / Ekspor PDF</button>
+            </div>
+          </div>
+
+          {error && <div className="eco-notice" style={{ background: '#FEE2E2', color: '#991B1B' }}>{error}</div>}
+
+          <div className="eco-kpi-grid" style={{ padding: 0, marginBottom: 14 }}>
+            <div className="eco-kpi" style={{ '--accent': '#047857' }}><div className="eco-kpi-label">Total Berat Terangkut</div><div className="eco-kpi-val">{totalKg.toFixed(1).replace('.', ',')} kg</div><div className="eco-kpi-sub">Seluruh periode tercatat</div></div>
+            <div className="eco-kpi" style={{ '--accent': '#0D9488' }}><div className="eco-kpi-label">Jumlah Evakuasi Selesai</div><div className="eco-kpi-val">{rows.length} Kali</div><div className="eco-kpi-sub">Dilengkapi foto bukti K3</div></div>
+            <div className="eco-kpi" style={{ '--accent': '#1E3A5F' }}><div className="eco-kpi-label">Rata-rata Berat per Evakuasi</div><div className="eco-kpi-val">{rows.length ? (totalKg / rows.length).toFixed(1).replace('.', ',') : '0'} kg</div><div className="eco-kpi-sub">Per laporan petugas</div></div>
+            <div className="eco-kpi" style={{ '--accent': '#10B981' }}><div className="eco-kpi-label">Rata-rata Penurunan Isi</div><div className="eco-kpi-val">{avgDrop}%</div><div className="eco-kpi-sub">Sebelum → sesudah evakuasi</div></div>
+          </div>
+
+          <section className="eco-panel" style={{ padding: 0, overflow: 'hidden' }}>
+            <div className="eco-panel-head">
+              <h2 style={{ margin: 0 }}>Tabel Riwayat Evakuasi Petugas Lapangan</h2>
+              <span style={{ fontSize: 12, color: '#64748B' }}>GET /api/evacuations</span>
+            </div>
+            <div className="eco-table-wrap">
+              <table className="eco-tbl">
+                <thead><tr><th>ID</th><th>Waktu Evakuasi</th><th>Node &amp; Lokasi</th><th>Petugas Lapangan</th><th>Berat</th><th>Sebelum → Sesudah</th><th>Terkait Alert</th><th>Bukti Foto K3</th></tr></thead>
+                <tbody>
+                  {loading && <tr><td colSpan="8" style={{ color: '#64748B' }}>Memuat laporan...</td></tr>}
+                  {!loading && rows.length === 0 && <tr><td colSpan="8" style={{ color: '#64748B' }}>Belum ada laporan evakuasi.</td></tr>}
+                  {rows.map((r) => (
+                    <tr key={r.report_id}>
+                      <td><b>EV-{String(r.report_id).padStart(3, '0')}</b></td>
+                      <td style={{ fontFamily: 'Consolas, monospace', fontSize: 12 }}>{fmtDt(r.evacuated_at)}</td>
+                      <td><b>{r.device_id}</b><div className="eco-cell-sub">{r.location_name || ''}</div></td>
+                      <td>{r.officer_name || '-'}</td>
+                      <td style={{ fontWeight: 700, color: '#047857' }}>{Number(r.collected_weight_kg).toFixed(1)} kg</td>
+                      <td style={{ fontFamily: 'Consolas, monospace' }}>{r.before_capacity_pct ?? '-'}% → {r.after_capacity_pct ?? '-'}%</td>
+                      <td style={{ fontFamily: 'Consolas, monospace', fontSize: 11.5 }}>{r.alert_id || 'TERJADWAL (NULL)'}</td>
+                      <td>{r.photo_url ? <a href={r.photo_url} target="_blank" rel="noopener" style={{ color: '#047857', fontFamily: 'Consolas, monospace', fontSize: 11.5 }}>{r.photo_url.split('/').pop()}</a> : '-'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  );
+}

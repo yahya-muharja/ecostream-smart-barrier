@@ -123,15 +123,16 @@ body {
 .eco-sidebar {
   width: 320px;
   flex: 0 0 320px;
-  background: #fff;
-  border-right: 1px solid #e2e8f0;
+  background: #1e3a5f;
+  border-right: 1px solid #152a45;
   overflow-y: auto;
   overscroll-behavior: contain;
+  color: #e2e8f0;
 }
 
 .eco-section {
   padding: 12px 14px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .eco-section h2 {
@@ -140,24 +141,26 @@ body {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #64748b;
+  color: #99f6e4;
 }
 
 .eco-device {
   display: block;
   width: 100%;
-  margin-bottom: 6px;
-  padding: 9px 10px;
-  border: 1px solid #e2e8f0;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 5px solid #64748b;
   border-radius: 8px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.06);
   text-align: left;
   font: inherit;
   cursor: pointer;
+  color: #e2e8f0;
 }
 
 .eco-device:hover {
-  background: #f8fafc;
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .eco-device.is-active {
@@ -175,7 +178,7 @@ body {
 .eco-device-name {
   font-size: 13px;
   font-weight: 600;
-  color: #0f172a;
+  color: #ffffff;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -184,10 +187,32 @@ body {
 .eco-device-meta {
   margin-top: 3px;
   font-size: 11px;
-  color: #64748b;
+  color: #cbd5e1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.eco-cap-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 7px 0;
+}
+
+.eco-cap-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+.eco-device-metrics {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: #cbd5e1;
+  font-family: Consolas, 'JetBrains Mono', monospace;
 }
 
 .eco-alert {
@@ -408,8 +433,131 @@ body {
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
 }
 
-/* ---------- responsive ---------- */
+.eco-panel-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: Consolas, monospace;
+  white-space: nowrap;
+}
+
+.b-critical { background: #fee2e2; color: #b91c1c; }
+.b-warning { background: #fef3c7; color: #b45309; }
+.b-normal { background: #d1fae5; color: #047857; }
+.b-navy { background: #e0e7ff; color: #1e3a5f; }
+
+/* ---------- prototipe parity (WBS 1.2.3) ---------- */
+.eco-login-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.eco-login-hero {
+  background: linear-gradient(145deg, #1e3a5f 0%, #0f4c5c 55%, #0d9488 100%);
+  color: #fff;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.eco-login-hero::after {
+  content: '';
+  position: absolute;
+  right: -120px;
+  bottom: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.eco-login-brand { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+.eco-login-brand-title { font-size: 22px; font-weight: 800; }
+.eco-login-brand-sub { font-size: 12px; color: #99f6e4; }
+.eco-login-hero h1 { font-size: 38px; line-height: 1.18; font-weight: 800; margin: 0 0 16px; position: relative; z-index: 1; }
+.eco-login-lead { font-size: 16px; line-height: 1.6; color: #ccfbf1; max-width: 560px; margin: 0; position: relative; z-index: 1; }
+.eco-hero-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; position: relative; z-index: 1; }
+.eco-hero-stat { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 16px; }
+.eco-hero-stat .val { font-family: Consolas, monospace; font-size: 22px; font-weight: 700; }
+.eco-hero-stat .lbl { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
+.eco-login-foot { font-size: 12px; color: #cbd5e1; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
+
+.eco-login-panel { background: #fff; display: flex; align-items: center; justify-content: center; padding: 48px; }
+.eco-login-card2 { width: 100%; max-width: 420px; }
+.eco-login-tag { display: inline-block; font-size: 12px; font-weight: 700; color: #0d9488; background: #ccfbf1; padding: 4px 10px; border-radius: 99px; margin-bottom: 14px; }
+.eco-login-card2 h2 { font-size: 26px; font-weight: 800; color: #1e3a5f; margin: 0 0 8px; }
+.eco-login-sub { font-size: 14px; color: #64748b; margin: 0 0 24px; }
+.eco-login-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 12.5px; color: #475569; gap: 10px; flex-wrap: wrap; }
+.eco-login-remember { display: flex; align-items: center; gap: 6px; }
+.eco-login-forgot { color: #0d9488; font-weight: 600; }
+.eco-login-meta { margin-top: 22px; padding: 14px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12px; color: #64748b; line-height: 1.55; }
+
+.eco-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 14px 20px 0; background: #f8fafc; }
+.eco-kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; position: relative; overflow: hidden; }
+.eco-kpi::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent, #0d9488); }
+.eco-kpi-label { font-size: 12px; font-weight: 600; color: #64748b; }
+.eco-kpi-val { font-family: Consolas, monospace; font-size: 24px; font-weight: 800; color: #0f172a; margin: 4px 0; }
+.eco-kpi-sub { font-size: 11.5px; color: #64748b; }
+
+.eco-nav-btn.is-active { background: #0d9488; color: #fff; border-color: #0d9488; }
+.eco-nav-badge { display: inline-block; min-width: 20px; text-align: center; font-family: Consolas, monospace; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #ef4444; color: #fff; margin-left: 6px; }
+
+.eco-detail-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+.eco-detail-bottom { display: grid; grid-template-columns: 1.55fr 0.95fr; gap: 16px; margin-bottom: 16px; }
+.eco-gauge-wrap { display: flex; align-items: center; gap: 16px; padding: 6px 0; flex-wrap: wrap; }
+.eco-kv-list { display: flex; flex-direction: column; gap: 9px; font-size: 13px; }
+.eco-kv-row { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed #e2e8f0; padding-bottom: 6px; }
+.eco-kv-row:last-child { border-bottom: none; padding-bottom: 0; }
+.eco-kv-row .k { color: #64748b; }
+.eco-kv-row .v { font-family: Consolas, monospace; font-weight: 700; color: #0f172a; text-align: right; }
+.eco-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.eco-tab-btn { padding: 7px 14px; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; font-size: 12.5px; font-weight: 600; color: #334155; cursor: pointer; font-family: inherit; }
+.eco-tab-btn.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+.eco-weight-bar { height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 10px 0; }
+.eco-weight-fill { height: 100%; background: #0d9488; border-radius: 99px; }
+
+.eco-table-wrap { overflow-x: auto; }
+table.eco-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 760px; }
+table.eco-tbl th { text-align: left; padding: 11px 14px; background: #f1f5f9; color: #1e3a5f; font-weight: 700; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+table.eco-tbl td { padding: 11px 14px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+.eco-cell-sub { font-size: 11px; color: #64748b; font-weight: 400; }
+.eco-btn-sm { padding: 5px 10px; border-radius: 6px; border: none; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.eco-btn-ack { background: #fef3c7; color: #92400e; }
+.eco-btn-res { background: #d1fae5; color: #065f46; }
+.eco-toolbar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.eco-page { flex: 1 1 auto; min-width: 0; overflow-y: auto; padding: 18px 20px; }
+.eco-page-inner { max-width: 1180px; margin: 0 auto; }
+
+@media (max-width: 1100px) {
+  .eco-detail-top { grid-template-columns: 1fr; }
+  .eco-detail-bottom { grid-template-columns: 1fr; }
+  .eco-kpi-grid { grid-template-columns: 1fr 1fr; }
+}
+
 @media (max-width: 900px) {
+  .eco-login-split { grid-template-columns: 1fr; }
+  .eco-login-hero { padding: 28px 22px; }
+  .eco-login-hero h1 { font-size: 28px; }
+  .eco-hero-metrics { grid-template-columns: 1fr 1fr; }
+  .eco-login-panel { padding: 28px 20px; }
   .eco-header {
     padding: 8px 12px;
     gap: 10px;
