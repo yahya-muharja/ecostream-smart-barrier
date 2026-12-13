@@ -1,34 +1,11 @@
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
-import Logo from '../components/Logo';
+import AppShell from '../components/AppShell';
 
 export default function AboutPage() {
-  const { logout } = useAuth();
-  const navigate = useNavigate();
-
-  const goBack = () => navigate(-1);
 
   return (
-    <div className="eco-shell">
-      <header className="eco-header">
-        <div className="eco-brand">
-          <Logo size={36} />
-          <div>
-            <h1>EcoStream</h1>
-            <p>Tentang Aplikasi</p>
-          </div>
-        </div>
-        <div className="eco-header-right">
-          <button className="eco-btn" onClick={goBack}>
-            &larr; Kembali
-          </button>
-          <button className="eco-btn" onClick={logout}>
-            Keluar
-          </button>
-        </div>
-      </header>
+    <AppShell>
 
-      <main className="eco-detail">
+      
         <div className="eco-detail-inner" style={{ maxWidth: 720, textAlign: 'center' }}>
 
           <div style={{ marginBottom: 24 }}>
@@ -117,7 +94,7 @@ export default function AboutPage() {
           </section>
 
         </div>
-      </main>
-    </div>
+      
+    </AppShell>
   );
 }

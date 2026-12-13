@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
 import { getBarrier, getTelemetry, getAlerts, getBarriers, postEvacuation } from '../api/endpoints';
 import TelemetryChart from '../components/TelemetryChart';
 import StatusBadge from '../components/StatusBadge';
-import Logo from '../components/Logo';
+import AppShell from '../components/AppShell';
 
 const fmtTime = (v) => {
   if (!v) return '—';
@@ -33,7 +32,6 @@ const fmtDay = (v) => {
 export default function DetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { logout } = useAuth();
 
   const [barrier, setBarrier] = useState(null);
   const [allBarriers, setAllBarriers] = useState([]);
@@ -132,30 +130,9 @@ export default function DetailPage() {
   }
 
   return (
-    <div className="eco-shell">
-      <header className="eco-header">
-        <div className="eco-brand">
-          <Logo size={32} />
-          <div>
-            <h1>EcoStream</h1>
-            <p>Detail Barrier</p>
-          </div>
-        </div>
-        <div className="eco-header-right">
-          <button className="eco-btn" onClick={() => navigate('/')}>Peta &amp; Ringkasan</button>
-          <button className="eco-btn" onClick={() => navigate('/alerts')}>Pusat Peringatan</button>
-          <button className="eco-btn" onClick={() => navigate('/reports')}>Laporan Evakuasi</button>
-          <button className="eco-btn" onClick={() => navigate('/')}>
-            &larr; Kembali ke Peta
-          </button>
-          <button className="eco-btn" onClick={logout}>
-            Keluar
-          </button>
-        </div>
-      </header>
+    <AppShell>
 
-      <main className="eco-detail">
-        <div className="eco-detail-inner">
+      <div className="eco-detail-inner" style={{ maxWidth: 1240 }}>
           <div className="eco-detail-head">
             <div>
               <h1>{barrier.device_id}</h1>
@@ -178,6 +155,9 @@ export default function DetailPage() {
 
           {allBarriers.length > 0 && (
             <div className="eco-toolbar-row">
+              <button type="button" className="eco-btn" onClick={() => navigate('/')}>
+                &larr; Kembali ke Peta
+              </button>
               <span style={{ fontSize: 13, fontWeight: 700, color: '#1E3A5F' }}>Pilih Unit:</span>
               <div className="eco-tabs">
                 {allBarriers.map((b) => (
@@ -365,7 +345,7 @@ export default function DetailPage() {
             </form>
           </section>
         </div>
-      </main>
-    </div>
+      
+    </AppShell>
   );
 }

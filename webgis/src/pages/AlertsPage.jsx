@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getAllAlerts, patchAlert } from '../api/endpoints';
-import { useAuth } from '../contexts/AuthContext';
 import StatusBadge from '../components/StatusBadge';
-import Logo from '../components/Logo';
+import AppShell from '../components/AppShell';
 
 const sevClass = (s) => (s === 'CRITICAL' ? 'b-critical' : s === 'HIGH' ? 'b-warning' : 'b-navy');
 const badgeCls = { critical: 'b-critical', warning: 'b-warning', normal: 'b-normal' };
@@ -15,7 +14,6 @@ function Badge({ kind, children }) {
 
 export default function AlertsPage() {
   const navigate = useNavigate();
-  const { logout } = useAuth();
   const [alerts, setAlerts] = useState([]);
   const [filter, setFilter] = useState('ALL');
   const [loading, setLoading] = useState(true);
@@ -45,27 +43,10 @@ export default function AlertsPage() {
   };
 
   const rows = alerts.filter((a) => filter === 'ALL' || a.status === filter);
-  const openCount = alerts.filter((a) => a.status === 'OPEN').length;
-
   return (
-    <div className="eco-shell">
-      <header className="eco-header">
-        <div className="eco-brand">
-          <Logo size={36} />
-          <div><h1>EcoStream</h1><p>WebGIS DLH Bengkalis</p></div>
-        </div>
-        <div className="eco-header-right">
-          <button className="eco-btn" onClick={() => navigate('/')}>Peta &amp; Ringkasan</button>
-          <button className="eco-btn eco-nav-btn is-active" onClick={() => navigate('/alerts')}>
-            Pusat Peringatan{openCount > 0 && <span className="eco-nav-badge">{openCount}</span>}
-          </button>
-          <button className="eco-btn" onClick={() => navigate('/reports')}>Laporan Evakuasi</button>
-          <button className="eco-btn" onClick={() => navigate('/about')}>Tentang</button>
-          <button className="eco-btn" onClick={logout}>Keluar</button>
-        </div>
-      </header>
+    <AppShell>
 
-      <main className="eco-page">
+      
         <div className="eco-page-inner">
           <div className="eco-toolbar-row">
             <div className="eco-tabs">
@@ -119,7 +100,7 @@ export default function AlertsPage() {
             </div>
           </section>
         </div>
-      </main>
-    </div>
+      
+    </AppShell>
   );
 }
