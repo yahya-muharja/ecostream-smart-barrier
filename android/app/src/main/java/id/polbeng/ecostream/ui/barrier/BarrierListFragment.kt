@@ -1,11 +1,13 @@
 package id.polbeng.ecostream.ui.barrier
 
+import android.content.Context
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -131,16 +133,17 @@ class BarrierListFragment : Fragment() {
 
         override fun onBindViewHolder(holder: VH, position: Int) {
             val b = items[position]
-            val color = statusColor(b.capacity_status)
+            val ctx = holder.binding.root.context
+            val color = statusColor(ctx, b.capacity_status)
             holder.binding.viewAccent.setBackgroundColor(color)
             holder.binding.tvDeviceId.text = b.device_id
             holder.binding.tvStatus.text = b.capacity_status
             holder.binding.tvStatus.setTextColor(color)
             holder.binding.tvStatus.backgroundTintList = ColorStateList.valueOf(
                 when (b.capacity_status) {
-                    "NORMAL" -> 0xFFD1FAE5.toInt()
-                    "WARNING" -> 0xFFFEF3C7.toInt()
-                    else -> 0xFFFEE2E2.toInt()
+                    "NORMAL" -> ContextCompat.getColor(ctx, R.color.eco_success_container)
+                    "WARNING" -> ContextCompat.getColor(ctx, R.color.eco_warning_container)
+                    else -> ContextCompat.getColor(ctx, R.color.eco_error_container)
                 }
             )
             holder.binding.tvLocation.text = b.location_name ?: b.device_id
@@ -154,10 +157,10 @@ class BarrierListFragment : Fragment() {
 
         override fun getItemCount(): Int = items.size
 
-        private fun statusColor(s: String): Int = when (s) {
-            "NORMAL" -> 0xFF10B981.toInt()
-            "WARNING" -> 0xFFF59E0B.toInt()
-            else -> 0xFFEF4444.toInt()
+        private fun statusColor(ctx: Context, s: String): Int = when (s) {
+            "NORMAL" -> ContextCompat.getColor(ctx, R.color.eco_status_normal)
+            "WARNING" -> ContextCompat.getColor(ctx, R.color.eco_status_warning)
+            else -> ContextCompat.getColor(ctx, R.color.eco_status_critical)
         }
     }
 }

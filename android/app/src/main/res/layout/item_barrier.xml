@@ -16,7 +16,7 @@
             android:id="@+id/viewAccent"
             android:layout_width="5dp"
             android:layout_height="match_parent"
-            android:background="#EF4444" />
+            android:background="@color/eco_status_critical" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -39,7 +39,7 @@
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="ECOSTREAM-NODE-01"
-                    android:textColor="#1E3A5F"
+                    android:textColor="@color/eco_heading"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -47,13 +47,13 @@
                     android:id="@+id/tvStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="#FEE2E2"
+                    android:background="@color/eco_error_container"
                     android:paddingStart="8dp"
                     android:paddingTop="3dp"
                     android:paddingEnd="8dp"
                     android:paddingBottom="3dp"
                     android:text="CRITICAL"
-                    android:textColor="#B91C1C"
+                    android:textColor="@color/eco_on_error_container"
                     android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -66,7 +66,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="Kanal Parit Bangkong - Titik 01"
-                android:textColor="#334155"
+                android:textColor="@color/eco_on_surface"
                 android:textSize="12sp" />
 
             <ProgressBar
@@ -77,7 +77,7 @@
                 android:layout_marginTop="8dp"
                 android:max="100"
                 android:progress="85"
-                android:progressBackgroundTint="#E2E8F0" />
+                android:progressBackgroundTint="@color/eco_border" />
 
             <TextView
                 android:id="@+id/tvMetrics"
@@ -85,7 +85,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="Isi: 85% • Beban: 17,0 kg • Batt: 67%"
-                android:textColor="#64748B"
+                android:textColor="@color/eco_on_surface_secondary"
                 android:textSize="11sp" />
 
             <TextView
@@ -94,7 +94,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="ONLINE"
-                android:textColor="#64748B"
+                android:textColor="@color/eco_on_surface_secondary"
                 android:textSize="11sp"
                 android:visibility="gone" />
         </LinearLayout>

@@ -66,28 +66,28 @@ export default function MapPage() {
     <AppShell>
       <div className="proto-overview">
         {error && (
-          <div role="alert" style={{ background: '#FEE2E2', color: '#991B1B', padding: '10px 16px', borderRadius: 10, fontSize: 13 }}>
+          <div role="alert" style={{ background: 'var(--eco-error-container)', color: 'var(--eco-on-error-container)', padding: '10px 16px', borderRadius: 10, fontSize: 13 }}>
             {error}
           </div>
         )}
 
         <div className="eco-kpi-grid">
-          <div className="eco-kpi" style={{ '--accent': '#0D9488' }}>
+          <div className="eco-kpi" style={{ '--accent': 'var(--eco-primary)' }}>
             <div className="eco-kpi-label">Node Barrier Aktif (LWT)</div>
             <div className="eco-kpi-val">{online} / {barriers.length}</div>
             <div className="eco-kpi-sub">Panel Surya 10 Wp &bull; Siklus 15 menit</div>
           </div>
-          <div className="eco-kpi" style={{ '--accent': '#EF4444' }}>
+          <div className="eco-kpi" style={{ '--accent': 'var(--eco-status-critical)' }}>
             <div className="eco-kpi-label">Status Kritis (&ge; 80%)</div>
-            <div className="eco-kpi-val" style={{ color: '#DC2626' }}>{critical.length} Node</div>
+            <div className="eco-kpi-val" style={{ color: 'var(--eco-status-critical)' }}>{critical.length} Node</div>
             <div className="eco-kpi-sub">{critical.map((b) => b.device_id).join(', ') || 'Tidak ada node kritis'}</div>
           </div>
-          <div className="eco-kpi" style={{ '--accent': '#F59E0B' }}>
+          <div className="eco-kpi" style={{ '--accent': 'var(--eco-status-warning)' }}>
             <div className="eco-kpi-label">Peringatan Terbuka (OPEN)</div>
-            <div className="eco-kpi-val" style={{ color: '#D97706' }}>{alerts.length} Alert</div>
+            <div className="eco-kpi-val" style={{ color: 'var(--eco-on-warning-container)' }}>{alerts.length} Alert</div>
             <div className="eco-kpi-sub">Belum ditangani petugas</div>
           </div>
-          <div className="eco-kpi" style={{ '--accent': '#10B981' }}>
+          <div className="eco-kpi" style={{ '--accent': 'var(--eco-status-normal)' }}>
             <div className="eco-kpi-label">Total Sampah Terevakuasi</div>
             <div className="eco-kpi-val">{totalEvacKg.toFixed(1).replace('.', ',')} kg</div>
             <div className="eco-kpi-sub">Dari seluruh laporan K3 petugas</div>
@@ -143,13 +143,13 @@ export default function MapPage() {
                       <span className="proto-unit-name">{b.device_id}</span>
                       <StatusBadge status={b.capacity_status} />
                     </span>
-                    <span style={{ display: 'block', fontSize: 12.5, fontWeight: 600, color: '#334155', marginTop: 3 }}>
+                    <span style={{ display: 'block', fontSize: 12.5, fontWeight: 600, color: 'var(--eco-text)', marginTop: 3 }}>
                       {b.location_name || 'Barrier IoT'}
                     </span>
-                    <span style={{ display: 'block', height: 8, background: '#E2E8F0', borderRadius: 99, overflow: 'hidden', margin: '7px 0' }}>
+                    <span style={{ display: 'block', height: 8, background: 'var(--eco-border)', borderRadius: 99, overflow: 'hidden', margin: '7px 0' }}>
                       <span style={{ display: 'block', height: '100%', width: `${Math.min(100, b.capacity_percent || 0)}%`, background: c, borderRadius: 99 }} />
                     </span>
-                    <span style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 11.5, color: '#64748B', fontFamily: "'Consolas', monospace" }}>
+                    <span style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 11.5, color: 'var(--eco-text-secondary)', fontFamily: "'Consolas', monospace" }}>
                       <span>Isi: <b>{b.capacity_percent}%</b></span>
                       <span>Beban: <b>{Number(b.weight_kg || 0).toFixed(1)} kg</b></span>
                       <span>Batt: <b>{b.battery_percent ?? '—'}%</b></span>

@@ -75,7 +75,7 @@ export default function LoginPage() {
             {error && (
               <div
                 className="eco-notice"
-                style={{ background: "#FEE2E2", color: "#991B1B" }}
+                style={{ background: "var(--eco-error-container)", color: "var(--eco-on-error-container)" }}
               >
                 {error}
               </div>

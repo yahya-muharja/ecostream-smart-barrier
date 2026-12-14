@@ -2,14 +2,14 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC"
+    android:background="@color/eco_background"
     android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
-        android:background="#0F172A"
+        android:background="@color/eco_panel_dark"
         android:orientation="vertical"
         android:padding="13dp">
 
@@ -17,7 +17,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="FCM PUSH PAYLOAD (FR-04) • HIGH PRIORITY"
-            android:textColor="#FCA5A5"
+            android:textColor="@color/eco_alert_accent"
             android:textSize="10sp"
             android:textStyle="bold" />
 
@@ -26,7 +26,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
             android:text="[CRITICAL] Kapasitas penuh ≥ 80%"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -35,7 +35,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
             android:text="action_required: DISPATCH_TRASH_COLLECTION_CREW"
-            android:textColor="#CBD5E1"
+            android:textColor="@color/eco_panel_on"
             android:textSize="11sp" />
     </LinearLayout>
 

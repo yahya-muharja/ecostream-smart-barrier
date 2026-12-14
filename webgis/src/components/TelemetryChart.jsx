@@ -15,8 +15,8 @@ ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Filler, 
 
 // Ambang batas sistem: <60 NORMAL, 60-79 WARNING, >=80 CRITICAL
 const THRESHOLDS = [
-  { value: 60, color: '#F59E0B', label: 'WARNING 60%' },
-  { value: 80, color: '#EF4444', label: 'CRITICAL 80%' },
+  { value: 60, color: 'var(--eco-status-warning)', label: 'WARNING 60%' },
+  { value: 80, color: 'var(--eco-status-critical)', label: 'CRITICAL 80%' },
 ];
 
 const thresholdLines = {
@@ -91,7 +91,7 @@ export default function TelemetryChart({ data = [] }) {
       legend: {
         display: true,
         position: 'bottom',
-        labels: { color: '#64748B', usePointStyle: true, boxWidth: 8, font: { size: 11 } },
+        labels: { color: 'var(--eco-text-secondary)', usePointStyle: true, boxWidth: 8, font: { size: 11 } },
       },
       tooltip: {
         backgroundColor: '#1E3A5F',
@@ -107,13 +107,13 @@ export default function TelemetryChart({ data = [] }) {
     scales: {
       x: {
         grid: { display: false },
-        ticks: { color: '#64748B', maxTicksLimit: 8, maxRotation: 0, autoSkip: true },
+        ticks: { color: 'var(--eco-text-secondary)', maxTicksLimit: 8, maxRotation: 0, autoSkip: true },
       },
       y: {
         min: 0,
         max: 100,
-        grid: { color: '#E2E8F0' },
-        ticks: { color: '#64748B', stepSize: 20 },
+        grid: { color: 'var(--eco-border)' },
+        ticks: { color: 'var(--eco-text-secondary)', stepSize: 20 },
       },
     },
     interaction: { intersect: false, mode: 'index' },

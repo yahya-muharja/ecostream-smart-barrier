@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC"
+    android:background="@color/eco_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -24,8 +24,8 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="12dp"
-            android:text="EcoStream Petugas"
-            android:textColor="#1E3A5F"
+            android:text="EcoStream"
+            android:textColor="@color/eco_heading"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -36,25 +36,15 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="4dp"
             android:text="Versi 1.0 • DLH Kabupaten Bengkalis"
-            android:textColor="#64748B"
-            android:textSize="13sp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:background="@drawable/bg_k3_card"
-            android:padding="14dp"
-            android:text="EcoStream adalah aplikasi lapangan Android (Kotlin) untuk memantau kapasitas Smart Trash Barrier IoT, menerima peringatan kritis ≥ 80%, menavigasikan rute evakuasi darat K3, dan mengirim bukti evakuasi ke WebGIS DLH."
-            android:textColor="#334155"
+            android:textColor="@color/eco_on_surface_secondary"
             android:textSize="13sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            android:text="Profil Developer"
-            android:textColor="#1E3A5F"
+            android:text="Profil Petugas"
+            android:textColor="@color/eco_heading"
             android:textSize="17sp"
             android:textStyle="bold" />
 
@@ -62,51 +52,147 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:background="#FFFFFF"
+            android:background="@color/eco_surface"
             android:orientation="vertical"
             android:padding="14dp">
 
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Yahya Muharja — 6304240060" android:textColor="#0F172A" android:textSize="14sp" android:textStyle="bold" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Project Manager / Hustler" android:textColor="#0D9488" android:textSize="12sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Email tim: kelompok1.rpl@polbeng.ac.id" android:textColor="#334155" android:textSize="12sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Nomor HP/WA: —" android:textColor="#94A3B8" android:textSize="12sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Prodi: Sarjana Terapan Rekayasa Perangkat Lunak (D4 RPL)" android:textColor="#334155" android:textSize="12sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Jurusan: Teknik Informatika" android:textColor="#334155" android:textSize="12sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Perguruan Tinggi: Politeknik Negeri Bengkalis" android:textColor="#334155" android:textSize="12sp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvUserAvatar"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_user_avatar"
+                    android:gravity="center"
+                    android:text="PF"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvUserName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pengguna"
+                        android:textColor="@color/eco_heading"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvUserRole"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Memuat peran…"
+                        android:textColor="@color/eco_link"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvUserEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Memuat email…"
+                android:textColor="@color/eco_on_surface_secondary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="14dp"
+                android:backgroundTint="@color/eco_status_critical"
+                android:clickable="true"
+                android:focusable="true"
+                android:stateListAnimator="@null"
+                android:text="Keluar"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_k3_card"
+            android:padding="14dp"
+            android:text="EcoStream adalah aplikasi Android (Kotlin) untuk memantau kapasitas Smart Trash Barrier IoT, menerima peringatan kritis ≥ 80%, menavigasikan rute evakuasi darat K3, dan mengirim bukti evakuasi ke WebGIS DLH."
+            android:textColor="@color/eco_on_surface"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Profil Developer"
+            android:textColor="@color/eco_heading"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@color/eco_surface"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Yahya Muharja — 6304240060" android:textColor="@color/eco_on_surface" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Project Manager / Hustler" android:textColor="@color/eco_link" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Email: ymid426@gmail.com" android:textColor="@color/eco_on_surface" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Nomor HP/WA: 0895601650343" android:textColor="@color/eco_on_surface" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Prodi: Sarjana Terapan Rekayasa Perangkat Lunak (D4 RPL)" android:textColor="@color/eco_on_surface" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Jurusan: Teknik Informatika" android:textColor="@color/eco_on_surface" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Perguruan Tinggi: Politeknik Negeri Bengkalis" android:textColor="@color/eco_on_surface" android:textSize="12sp" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:background="#FFFFFF"
+            android:background="@color/eco_surface"
             android:orientation="vertical"
             android:padding="14dp">
 
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Muthohhirin Hakimi — 6304240061" android:textColor="#0F172A" android:textSize="14sp" android:textStyle="bold" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="UI/UX &amp; Mobile Kotlin / Hipster" android:textColor="#0D9488" android:textSize="12sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Email tim: kelompok1.rpl@polbeng.ac.id" android:textColor="#334155" android:textSize="12sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Nomor HP/WA: —" android:textColor="#94A3B8" android:textSize="12sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Prodi: Sarjana Terapan Rekayasa Perangkat Lunak (D4 RPL)" android:textColor="#334155" android:textSize="12sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Jurusan: Teknik Informatika" android:textColor="#334155" android:textSize="12sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Perguruan Tinggi: Politeknik Negeri Bengkalis" android:textColor="#334155" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Muthohhirin Hakimi — 6304240061" android:textColor="@color/eco_on_surface" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="UI/UX &amp; Mobile Kotlin / Hipster" android:textColor="@color/eco_link" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Email: mthnkimi@gmail.com" android:textColor="@color/eco_on_surface" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Nomor HP/WA: 081365887417" android:textColor="@color/eco_on_surface" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Prodi: Sarjana Terapan Rekayasa Perangkat Lunak (D4 RPL)" android:textColor="@color/eco_on_surface" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Jurusan: Teknik Informatika" android:textColor="@color/eco_on_surface" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Perguruan Tinggi: Politeknik Negeri Bengkalis" android:textColor="@color/eco_on_surface" android:textSize="12sp" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:background="#FFFFFF"
+            android:background="@color/eco_surface"
             android:orientation="vertical"
             android:padding="14dp">
 
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Ratmawati — 6304240074" android:textColor="#0F172A" android:textSize="14sp" android:textStyle="bold" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="IoT &amp; Backend / Hacker" android:textColor="#0D9488" android:textSize="12sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Email tim: kelompok1.rpl@polbeng.ac.id" android:textColor="#334155" android:textSize="12sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Nomor HP/WA: —" android:textColor="#94A3B8" android:textSize="12sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Prodi: Sarjana Terapan Rekayasa Perangkat Lunak (D4 RPL)" android:textColor="#334155" android:textSize="12sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Jurusan: Teknik Informatika" android:textColor="#334155" android:textSize="12sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Perguruan Tinggi: Politeknik Negeri Bengkalis" android:textColor="#334155" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Ratmawati — 6304240074" android:textColor="@color/eco_on_surface" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="IoT &amp; Backend / Hacker" android:textColor="@color/eco_link" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Email: ratmawati310805@gmail.com" android:textColor="@color/eco_on_surface" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Nomor HP/WA: 082283520141" android:textColor="@color/eco_on_surface" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Prodi: Sarjana Terapan Rekayasa Perangkat Lunak (D4 RPL)" android:textColor="@color/eco_on_surface" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Jurusan: Teknik Informatika" android:textColor="@color/eco_on_surface" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Perguruan Tinggi: Politeknik Negeri Bengkalis" android:textColor="@color/eco_on_surface" android:textSize="12sp" />
         </LinearLayout>
 
 <TextView
@@ -115,7 +201,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="github.com/yahya-muharja/ecostream-smart-barrier"
-            android:textColor="#0D9488"
+            android:textColor="@color/eco_link"
             android:textSize="13sp" />
 
     </LinearLayout>

@@ -89,7 +89,7 @@ export default function DetailPage() {
     return (
       <div className="eco-login">
         <div style={{ textAlign: "center" }}>
-          <p style={{ color: "#64748B" }}>
+          <p style={{ color: "var(--eco-text-secondary)" }}>
             {loadError || "Barrier tidak ditemukan"}
           </p>
         </div>
@@ -118,7 +118,7 @@ export default function DetailPage() {
         {loadError && (
           <div
             className="eco-notice"
-            style={{ background: "#FEE2E2", color: "#991B1B" }}
+            style={{ background: "var(--eco-error-container)", color: "var(--eco-on-error-container)" }}
           >
             {loadError}
           </div>
@@ -126,7 +126,7 @@ export default function DetailPage() {
 
         {allBarriers.length > 0 && (
           <div className="eco-toolbar-row">
-            <span style={{ fontSize: 13, fontWeight: 700, color: "#1E3A5F" }}>
+            <span style={{ fontSize: 13, fontWeight: 700, color: "var(--eco-heading)" }}>
               Pilih Unit:
             </span>
             <div className="eco-tabs">
@@ -218,14 +218,14 @@ export default function DetailPage() {
                   <span
                     style={{
                       fontFamily: "Consolas, monospace",
-                      color: "#64748B",
+                      color: "var(--eco-text-secondary)",
                     }}
                   >
                     20–600 cm
                   </span>
                 </div>
                 <div>
-                  Ambang Kritis: <b style={{ color: "#DC2626" }}>&ge; 80%</b>
+                  Ambang Kritis: <b style={{ color: "var(--eco-status-critical)" }}>&ge; 80%</b>
                 </div>
                 <div>
                   Alert terbuka: <b>{barrier.open_alert_count ?? 0}</b>
@@ -240,7 +240,7 @@ export default function DetailPage() {
               style={{ padding: "0 0 10px", borderBottom: "none" }}
             >
               <h2 style={{ margin: 0 }}>Massa Beban (HX711 Load Cell)</h2>
-              <span style={{ fontSize: 12, color: "#64748B" }}>
+              <span style={{ fontSize: 12, color: "var(--eco-text-secondary)" }}>
                 Maks: 20,0 kg
               </span>
             </div>
@@ -249,7 +249,7 @@ export default function DetailPage() {
                 fontFamily: "Consolas, monospace",
                 fontSize: 32,
                 fontWeight: 800,
-                color: "#1E3A5F",
+                color: "var(--eco-heading)",
               }}
             >
               {Number(barrier.weight_kg || 0)
@@ -265,7 +265,7 @@ export default function DetailPage() {
                 }}
               />
             </div>
-            <p style={{ margin: 0, fontSize: 12, color: "#64748B" }}>
+            <p style={{ margin: 0, fontSize: 12, color: "var(--eco-text-secondary)" }}>
               ADC 24-bit (GPIO 21/22) &bull; Evakuasi darat disarankan saat
               beban &ge; 15 kg
             </p>
@@ -320,7 +320,7 @@ export default function DetailPage() {
         <div className="eco-detail-bottom">
           <section className="eco-panel" style={{ marginBottom: 0 }}>
             <h2>Grafik Tren Kapasitas &amp; Massa 24 Jam</h2>
-            <p className="eco-panel-note" style={{ color: "#64748B" }}>
+            <p className="eco-panel-note" style={{ color: "var(--eco-text-secondary)" }}>
               Garis teal: kapasitas. Garis navy putus-putus: massa. Ambang 60%
               dan 80%.
             </p>

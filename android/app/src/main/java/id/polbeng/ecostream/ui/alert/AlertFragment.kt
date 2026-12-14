@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -114,9 +115,12 @@ class AlertFragment : Fragment() {
             holder.binding.tvAlertTrigger.text = "${a.alert_type ?: "ALERT"} — ${a.trigger_value ?: ""}"
             holder.binding.tvAlertStatus.text = a.status
             val (bg, fg) = when (a.status) {
-                "OPEN" -> 0xFFFEE2E2.toInt() to 0xFF991B1B.toInt()
-                "ACKNOWLEDGED" -> 0xFFFEF3C7.toInt() to 0xFF92400E.toInt()
-                else -> 0xFFD1FAE5.toInt() to 0xFF065F46.toInt()
+                "OPEN" -> ContextCompat.getColor(holder.binding.root.context, R.color.eco_error_container) to
+                        ContextCompat.getColor(holder.binding.root.context, R.color.eco_on_error_container)
+                "ACKNOWLEDGED" -> ContextCompat.getColor(holder.binding.root.context, R.color.eco_warning_container) to
+                        ContextCompat.getColor(holder.binding.root.context, R.color.eco_on_warning_container)
+                else -> ContextCompat.getColor(holder.binding.root.context, R.color.eco_success_container) to
+                        ContextCompat.getColor(holder.binding.root.context, R.color.eco_on_success_container)
             }
             holder.binding.tvAlertStatus.backgroundTintList = ColorStateList.valueOf(bg)
             holder.binding.tvAlertStatus.setTextColor(fg)

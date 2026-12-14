@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#F8FAFC">
+    android:background="@color/eco_background">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -30,7 +30,7 @@
                     android:textSize="22sp"
                     android:textStyle="bold"
                     android:text="ECOSTREAM-NODE-01"
-                    android:textColor="#1E3A5F" />
+                    android:textColor="@color/eco_heading" />
                 <TextView
                     android:id="@+id/tvStatus"
                     android:layout_width="wrap_content"
@@ -44,7 +44,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:textSize="14sp"
-                    android:textColor="#64748B"
+                    android:textColor="@color/eco_on_surface_secondary"
                     android:text="Kapasitas: 88% • ONLINE" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
@@ -73,13 +73,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="5dp"
                 android:layout_weight="1"
-                android:background="#FFFFFF"
+                android:background="@color/eco_surface"
                 android:orientation="vertical"
                 android:padding="12dp">
 
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kapasitas Kantong" android:textColor="#64748B" android:textSize="11sp" android:textStyle="bold" />
-                <TextView android:id="@+id/tvMetricCap" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="84,7%" android:textColor="#DC2626" android:textSize="17sp" android:textStyle="bold" />
-                <TextView android:id="@+id/tvMetricDist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Jarak: 32,3 cm" android:textColor="#64748B" android:textSize="10sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kapasitas Kantong" android:textColor="@color/eco_on_surface_secondary" android:textSize="11sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvMetricCap" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="84,7%" android:textColor="@color/eco_status_critical" android:textSize="17sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvMetricDist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Jarak: 32,3 cm" android:textColor="@color/eco_on_surface_secondary" android:textSize="10sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -87,13 +87,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
                 android:layout_weight="1"
-                android:background="#FFFFFF"
+                android:background="@color/eco_surface"
                 android:orientation="vertical"
                 android:padding="12dp">
 
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Massa Beban (HX711)" android:textColor="#64748B" android:textSize="11sp" android:textStyle="bold" />
-                <TextView android:id="@+id/tvMetricWeight" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="16,00 kg" android:textColor="#1E3A5F" android:textSize="17sp" android:textStyle="bold" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Maks: 20,0 kg" android:textColor="#64748B" android:textSize="10sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Massa Beban (HX711)" android:textColor="@color/eco_on_surface_secondary" android:textSize="11sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvMetricWeight" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="16,00 kg" android:textColor="@color/eco_heading" android:textSize="17sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Maks: 20,0 kg" android:textColor="@color/eco_on_surface_secondary" android:textSize="10sp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -108,13 +108,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="5dp"
                 android:layout_weight="1"
-                android:background="#FFFFFF"
+                android:background="@color/eco_surface"
                 android:orientation="vertical"
                 android:padding="12dp">
 
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Baterai 2×18650" android:textColor="#64748B" android:textSize="11sp" android:textStyle="bold" />
-                <TextView android:id="@+id/tvMetricBatt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="85% (3,92V)" android:textColor="#047857" android:textSize="16sp" android:textStyle="bold" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Panel Surya 10 Wp" android:textColor="#64748B" android:textSize="10sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Baterai 2×18650" android:textColor="@color/eco_on_surface_secondary" android:textSize="11sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvMetricBatt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="85% (3,92V)" android:textColor="@color/eco_success_text" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Panel Surya 10 Wp" android:textColor="@color/eco_on_surface_secondary" android:textSize="10sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -122,13 +122,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
                 android:layout_weight="1"
-                android:background="#FFFFFF"
+                android:background="@color/eco_surface"
                 android:orientation="vertical"
                 android:padding="12dp">
 
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GPS Geofence Drift" android:textColor="#64748B" android:textSize="11sp" android:textStyle="bold" />
-                <TextView android:id="@+id/tvMetricDrift" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="2,30 m" android:textColor="#1E3A5F" android:textSize="17sp" android:textStyle="bold" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Batas aman 25,0 m" android:textColor="#64748B" android:textSize="10sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GPS Geofence Drift" android:textColor="@color/eco_on_surface_secondary" android:textSize="11sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvMetricDrift" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="2,30 m" android:textColor="@color/eco_heading" android:textSize="17sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Batas aman 25,0 m" android:textColor="@color/eco_on_surface_secondary" android:textSize="10sp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -139,7 +139,7 @@
             android:background="@drawable/bg_k3_warning"
             android:padding="12dp"
             android:text="Checklist K3 Sebelum Evakuasi\nGunakan sarung tangan anti-tusuk, tarik kantong jaring PE dari tepi darat, lalu unggah foto bukti pasca-angkut. Jangan turun ke arus tengah kanal."
-            android:textColor="#78350F"
+            android:textColor="@color/eco_on_warning_container"
             android:textSize="12sp" />
 
         <Button
@@ -147,10 +147,13 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="12dp"
-            android:backgroundTint="#1E3A5F"
+            android:backgroundTint="@color/eco_navy"
+            android:stateListAnimator="@null"
+            android:clickable="true"
+            android:focusable="true"
             android:text="Buka Rute Google Maps (Tepi Darat)"
             android:textAllCaps="false"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="14sp" />
 
         <Button
@@ -158,10 +161,13 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="10dp"
-            android:backgroundTint="#0D9488"
+            android:backgroundTint="@color/eco_primary"
+            android:stateListAnimator="@null"
+            android:clickable="true"
+            android:focusable="true"
             android:text="Mulai Formulir Bukti Evakuasi K3 →"
             android:textAllCaps="false"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="14sp" />
 
         <androidx.cardview.widget.CardView
@@ -194,7 +200,7 @@
                     android:text="Kirim Evakuasi"
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    android:textColor="#1E3A5F" />
+                    android:textColor="@color/eco_heading" />
 
                 <TextView
                     android:id="@+id/tvAlertId"
@@ -202,7 +208,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:text="Alert OPEN: —"
-                    android:textColor="#065F46"
+                    android:textColor="@color/eco_on_success_container"
                     android:textSize="12sp" />
 
                 <LinearLayout
@@ -210,7 +216,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_photo_box"
+                    android:background="@drawable/bg_photo_box_ripple"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:orientation="vertical"
                     android:padding="12dp">
 
@@ -228,7 +236,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="evac_ecostream-node-01.jpg"
-                        android:textColor="#0F766E"
+                        android:textColor="@color/eco_link"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -238,7 +246,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="Geotag: —"
-                        android:textColor="#475569"
+                        android:textColor="@color/eco_on_surface_secondary"
                         android:textSize="11sp" />
 
                     <TextView
@@ -247,7 +255,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="Ketuk kotak ini untuk memilih foto bukti"
-                        android:textColor="#047857"
+                        android:textColor="@color/eco_success_text"
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -310,9 +318,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginTop="16dp"
+                    android:stateListAnimator="@null"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:text="Kirim Evakuasi"
-                    android:textColor="#FFFFFF"
-                    android:backgroundTint="#0D9488"
+                    android:textColor="@color/white"
+                    android:backgroundTint="@color/eco_primary"
                     android:textSize="16sp" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
