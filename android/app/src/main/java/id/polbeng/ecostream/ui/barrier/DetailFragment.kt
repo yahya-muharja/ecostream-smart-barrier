@@ -11,11 +11,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.github.mikephil.charting.components.LimitLine
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.data.Entry
@@ -32,6 +35,7 @@ import kotlinx.coroutines.launch
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.Polygon
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Locale
 
@@ -66,6 +70,54 @@ class DetailFragment : Fragment() {
         binding.tvPhotoStatus.text = "✓ Foto dipilih — akan diunggah bersama laporan"
     }
 
+    private var cameraUri: Uri? = null
+
+    private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { success ->
+        if (!success || _binding == null) return@registerForActivityResult
+        if (cameraUri == null) {
+            Toast.makeText(requireContext(), "Foto kamera tidak terbaca — silakan ambil ulang foto", Toast.LENGTH_LONG).show()
+            return@registerForActivityResult
+        }
+        val bytes = runCatching {
+            requireContext().contentResolver.openInputStream(cameraUri!!)?.use { it.readBytes() }
+        }.getOrNull()
+        if (bytes == null) {
+            Toast.makeText(requireContext(), "Gagal membaca foto kamera", Toast.LENGTH_LONG).show()
+            return@registerForActivityResult
+        }
+        photoBytes = bytes
+        photoName = "evac_${System.currentTimeMillis()}.jpg"
+        photoMime = "image/jpeg"
+        binding.ivEvacPhoto.setImageURI(cameraUri)
+        binding.ivEvacPhoto.visibility = View.VISIBLE
+        binding.tvPhotoName.text = photoName
+        binding.tvPhotoStatus.text = "✓ Foto diambil — akan diunggah bersama laporan"
+    }
+
+    private fun showPhotoSourceDialog() {
+        val options = arrayOf("Ambil Foto (Kamera)", "Pilih dari Galeri")
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Pilih Sumber Foto")
+            .setItems(options) { _, which ->
+                when (which) {
+                    0 -> launchCamera()
+                    1 -> pickPhoto.launch("image/*")
+                }
+            }
+            .show()
+    }
+
+    private fun launchCamera() {
+        val photoDir = File(requireContext().cacheDir, "photos").apply { mkdirs() }
+        val file = File(photoDir, "evac_${System.currentTimeMillis()}.jpg")
+        cameraUri = FileProvider.getUriForFile(
+            requireContext(),
+            "${requireContext().packageName}.fileprovider",
+            file
+        )
+        takePhoto.launch(cameraUri!!)
+    }
+
     private fun queryDisplayName(uri: Uri): String? {
         requireContext().contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
             if (c.moveToFirst()) {
@@ -74,6 +126,11 @@ class DetailFragment : Fragment() {
             }
         }
         return null
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("cameraUri", cameraUri?.toString())
     }
 
     private val deviceId: String by lazy {
@@ -95,11 +152,12 @@ class DetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        savedInstanceState?.getString("cameraUri")?.let { cameraUri = Uri.parse(it) }
         setupChart()
         setupMap()
 
         binding.btnEvacuate.setOnClickListener { submit() }
-        binding.layoutPhotoBox.setOnClickListener { pickPhoto.launch("image/*") }
+        binding.layoutPhotoBox.setOnClickListener { showPhotoSourceDialog() }
         binding.btnOpenMaps.setOnClickListener {
             val url = "https://www.google.com/maps/search/?api=1&query=$currentLat,$currentLon"
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
@@ -184,15 +242,17 @@ class DetailFragment : Fragment() {
         currentLon = barrier.longitude
         binding.mapPreview.overlays.clear()
 
+        // Geofence circle with better visibility
         val zone = Polygon(binding.mapPreview)
         zone.points = Polygon.pointsAsCircle(center, (barrier.geofence_radius_m.takeIf { it > 0 } ?: 25).toDouble())
-        zone.fillPaint.alpha = 45
+        zone.fillPaint.alpha = 70  // Increased from 45 for better visibility
         zone.fillPaint.color = statusColor(barrier.capacity_status)
         zone.outlinePaint.color = statusColor(barrier.capacity_status)
-        zone.outlinePaint.strokeWidth = 2f
+        zone.outlinePaint.strokeWidth = 3f  // Increased from 2f
         zone.outlinePaint.pathEffect = DashPathEffect(floatArrayOf(10f, 10f), 0f)
         binding.mapPreview.overlays.add(zone)
 
+        // Marker with custom pin
         val marker = Marker(binding.mapPreview)
         marker.position = center
         marker.title = barrier.device_id
@@ -220,27 +280,27 @@ class DetailFragment : Fragment() {
             axisLeft.apply {
                 axisMinimum = 0f
                 axisMaximum = 100f
-                textColor = Color.parseColor("#64748B")
-                gridColor = Color.parseColor("#E2E8F0")
+                textColor = ecoColor(R.color.eco_on_surface_secondary)
+                gridColor = ecoColor(R.color.eco_border)
                 removeAllLimitLines()
                 addLimitLine(LimitLine(60f, "WARNING 60%").apply {
-                    lineColor = Color.parseColor("#F59E0B")
+                    lineColor = ecoColor(R.color.eco_status_warning)
                     lineWidth = 1.5f
                     enableDashedLine(6f, 4f, 0f)
-                    textColor = Color.parseColor("#B45309")
+                    textColor = ecoColor(R.color.eco_on_warning_container)
                     textSize = 9f
                 })
                 addLimitLine(LimitLine(80f, "CRITICAL 80%").apply {
-                    lineColor = Color.parseColor("#EF4444")
+                    lineColor = ecoColor(R.color.eco_status_critical)
                     lineWidth = 1.5f
                     enableDashedLine(6f, 4f, 0f)
-                    textColor = Color.parseColor("#B91C1C")
+                    textColor = ecoColor(R.color.eco_on_error_container)
                     textSize = 9f
                 })
             }
             xAxis.apply {
                 position = XAxis.XAxisPosition.BOTTOM
-                textColor = Color.parseColor("#64748B")
+                textColor = ecoColor(R.color.eco_on_surface_secondary)
                 granularity = 1f
                 valueFormatter = object : ValueFormatter() {
                     override fun getAxisLabel(value: Float, axis: com.github.mikephil.charting.components.AxisBase?): String =
@@ -273,7 +333,7 @@ class DetailFragment : Fragment() {
         binding.tvMetricDrift.text = "${comma(barrier.driftDistanceM ?: 0.0, 2)} m"
 
         binding.tvAlertId.text = if (alertId != null) "Alert OPEN: $alertId" else "Tidak ada alert OPEN untuk unit ini"
-        binding.tvAlertId.setTextColor(if (alertId != null) Color.parseColor("#065F46") else Color.parseColor("#991B1B"))
+        binding.tvAlertId.setTextColor(if (alertId != null) ecoColor(R.color.eco_on_success_container) else ecoColor(R.color.eco_on_error_container))
         binding.tvPhotoName.text = "evac_${barrier.device_id.lowercase()}.jpg"
         binding.tvPhotoGeo.text =
             "Geotag: ${comma(barrier.latitude, 5)}, ${comma(barrier.longitude, 5)} • Zona K3 Darat"
@@ -296,7 +356,7 @@ class DetailFragment : Fragment() {
             Entry(i.toFloat(), t.capacity_percent.toFloat())
         }
         val set = LineDataSet(entries, "Kapasitas (%)").apply {
-            color = Color.parseColor("#0D9488")
+            color = ecoColor(R.color.eco_primary)
             setDrawCircles(false)
             lineWidth = 2.5f
             mode = LineDataSet.Mode.CUBIC_BEZIER
@@ -343,9 +403,11 @@ class DetailFragment : Fragment() {
         binding.tvPhotoStatus.text = "Ketuk kotak ini untuk memilih foto bukti"
     }
 
+    private fun ecoColor(resId: Int): Int = ContextCompat.getColor(requireContext(), resId)
+
     private fun statusColor(s: String): Int = when (s) {
-        "NORMAL" -> Color.parseColor("#10B981")
-        "WARNING" -> Color.parseColor("#F59E0B")
-        else -> Color.parseColor("#DC2626")
+        "NORMAL" -> ecoColor(R.color.eco_status_normal)
+        "WARNING" -> ecoColor(R.color.eco_status_warning)
+        else -> ecoColor(R.color.eco_status_critical)
     }
 }

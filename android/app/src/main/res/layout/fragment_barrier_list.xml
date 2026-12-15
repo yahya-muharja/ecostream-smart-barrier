@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC"
+    android:background="@color/eco_background"
     android:orientation="vertical">
 
     <TextView
@@ -13,7 +13,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="14dp"
         android:text="Halo, Petugas • Regu Kanal Bengkalis • LIVE 15m"
-        android:textColor="#64748B"
+        android:textColor="@color/eco_on_surface_secondary"
         android:textSize="12sp" />
 
     <LinearLayout
@@ -34,7 +34,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="⚠ PRIORITAS EVAKUASI"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -44,7 +44,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Parit Bangkong #01 — 84,7% (16,0 kg)"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -54,7 +54,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:text="Melewati ambang kritis ≥ 80%. Ketuk untuk navigasi tepi darat →"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="12sp" />
     </LinearLayout>
 
@@ -87,7 +87,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"
-                    android:textColor="#DC2626"
+                    android:textColor="@color/eco_status_critical"
                     android:textSize="17sp"
                     android:textStyle="bold" />
 
@@ -95,7 +95,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Kritis ≥80%"
-                    android:textColor="#64748B"
+                    android:textColor="@color/eco_on_surface_secondary"
                     android:textSize="10sp" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
@@ -121,7 +121,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"
-                    android:textColor="#D97706"
+                    android:textColor="@color/eco_on_warning_container"
                     android:textSize="17sp"
                     android:textStyle="bold" />
 
@@ -129,7 +129,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Siaga 60-79%"
-                    android:textColor="#64748B"
+                    android:textColor="@color/eco_on_surface_secondary"
                     android:textSize="10sp" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
@@ -154,7 +154,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0/0"
-                    android:textColor="#047857"
+                    android:textColor="@color/eco_success_text"
                     android:textSize="17sp"
                     android:textStyle="bold" />
 
@@ -162,7 +162,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Node Online"
-                    android:textColor="#64748B"
+                    android:textColor="@color/eco_on_surface_secondary"
                     android:textSize="10sp" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
@@ -174,7 +174,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="14dp"
         android:text="Status Unit Smart Barrier"
-        android:textColor="#1E3A5F"
+        android:textColor="@color/eco_heading"
         android:textSize="13sp"
         android:textStyle="bold" />
 

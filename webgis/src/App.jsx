@@ -11,7 +11,7 @@ function Shell() {
   const { user, loading, logout } = useAuth();
 
   if (loading) {
-    return <div style={{ padding: 40, color: '#64748B' }}>Memuat...</div>;
+    return <div style={{ padding: 40, color: 'var(--eco-text-secondary)' }}>Memuat...</div>;
   }
 
   if (!user) {
