@@ -9,6 +9,7 @@ const TITLES = {
   '/alerts': ['Pusat Peringatan Kritis & Geofencing', 'WebGIS DLH Bengkalis › Peringatan perangkat'],
   '/reports': ['Laporan Evakuasi Darat K3 & Ekspor Data', 'WebGIS DLH Bengkalis › Riwayat evakuasi petugas'],
   '/about': ['Tentang Aplikasi', 'Profil developer & teknologi'],
+  '/profile': ['Profil Admin', 'WebGIS DLH Bengkalis › Informasi akun pengguna'],
 };
 
 export default function AppShell({ children }) {
@@ -129,13 +130,19 @@ export default function AppShell({ children }) {
               <span className="proto-dot" aria-hidden="true" />
               MQTT {health?.mqtt_broker || '—'} &bull; QoS 1/2
             </span>
-            <div className="proto-userchip">
+            <button
+              type="button"
+              className="proto-userchip"
+              onClick={() => navigate('/profile')}
+              style={{ cursor: 'pointer', font: 'inherit', textAlign: 'left' }}
+              title="Lihat Profil Admin"
+            >
               <span className="proto-avatar" aria-hidden="true">{initials}</span>
               <span className="proto-usertext">
                 <strong>{user?.full_name || 'Operator DLH'}</strong>
                 <small>{user?.role || ''}</small>
               </span>
-            </div>
+            </button>
             <button type="button" className="eco-btn proto-topbar-logout" onClick={logout}>
               Keluar
             </button>

@@ -6,6 +6,7 @@ import DetailPage from './pages/DetailPage';
 import AlertsPage from './pages/AlertsPage';
 import ReportsPage from './pages/ReportsPage';
 import AboutPage from './pages/AboutPage';
+import ProfilePage from './pages/ProfilePage';
 
 function Shell() {
   const { user, loading, logout } = useAuth();
@@ -31,6 +32,7 @@ function Shell() {
       <Route path="/alerts" element={<AlertsPage />} />
       <Route path="/reports" element={<ReportsPage />} />
       <Route path="/about" element={<AboutPage />} />
+      <Route path="/profile" element={<ProfilePage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
