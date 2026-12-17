@@ -14,29 +14,22 @@
         android:padding="13dp">
 
         <TextView
+            android:id="@+id/tvBannerTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="FCM PUSH PAYLOAD (FR-04) • HIGH PRIORITY"
+            android:text="PERINGATAN AKTIF"
             android:textColor="@color/eco_alert_accent"
             android:textSize="10sp"
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/tvBannerBody"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
-            android:text="[CRITICAL] Kapasitas penuh ≥ 80%"
+            android:text="Memuat peringatan…"
             android:textColor="@color/white"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
-            android:text="action_required: DISPATCH_TRASH_COLLECTION_CREW"
-            android:textColor="@color/eco_panel_on"
-            android:textSize="11sp" />
+            android:textSize="13sp" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -48,4 +41,16 @@
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
         android:paddingBottom="16dp" />
+
+    <TextView
+        android:id="@+id/tvEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="Belum ada riwayat peringatan."
+        android:textColor="@color/eco_on_surface_secondary"
+        android:textSize="14sp"
+        android:visibility="gone" />
 </LinearLayout>

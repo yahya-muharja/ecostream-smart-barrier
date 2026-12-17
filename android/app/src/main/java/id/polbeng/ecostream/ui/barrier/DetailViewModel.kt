@@ -44,10 +44,11 @@ class DetailViewModel(private val repo: EcoRepository) : ViewModel() {
     fun load(deviceId: String) {
         _state.value = DetailState.Loading
         viewModelScope.launch {
-            val barrier = repo.getBarrierDetail(deviceId).getOrNull()
+            val res = repo.getBarrierDetail(deviceId)
+            val barrier = res.getOrNull()
             val telemetry = repo.getTelemetry(deviceId).getOrElse { emptyList() }
             if (barrier == null) {
-                _state.value = DetailState.Error("Barrier tidak ditemukan")
+                _state.value = DetailState.Error(res.exceptionOrNull()?.message ?: "Barrier tidak ditemukan")
                 return@launch
             }
             openAlertId = repo.getOpenAlerts().getOrNull()

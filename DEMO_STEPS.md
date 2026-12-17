@@ -13,13 +13,13 @@ buka file ini di layar kedua dan salin.
 # Reset data demo (wajib: geser jendela 24 jam ke sekarang)
 $env:PGPASSWORD = "postgres"
 & "C:\Users\Admin\pgsql15\pgsql\bin\psql.exe" -h localhost -p 5433 -U postgres -d ecostream `
-  -f "D:\Semester V\Manajemen Proyek Perangkat Lunak\WBS 1.3.2\seed.sql"
+  -f "D:\Semester V\Projek EcoStream\db\seed.sql"
 
 # REST API
-cd "D:\Semester V\Manajemen Proyek Perangkat Lunak\WBS 1.3.3"; node src/server.js
+cd "D:\Semester V\Projek EcoStream\backend"; node src/server.js
 
 # Worker MQTT (terminal terpisah)
-cd "D:\Semester V\Manajemen Proyek Perangkat Lunak\WBS 1.3.3"; node src/mqtt_worker.js
+cd "D:\Semester V\Projek EcoStream\backend"; node src/mqtt_worker.js
 
 # WebGIS (terminal terpisah)
 cd "D:\Semester V\Projek EcoStream\webgis"; npm start
@@ -36,7 +36,7 @@ dan `petugas1@bengkaliskab.go.id` / `EcoStream#2026` (FIELD_OFFICER).
 ```powershell
 $env:PGPASSWORD = "postgres"
 & "C:\Users\Admin\pgsql15\pgsql\bin\psql.exe" -h localhost -p 5433 -U postgres -d ecostream `
-  -f "D:\Semester V\Manajemen Proyek Perangkat Lunak\WBS 1.3.2\verify_db.sql"
+  -f "D:\Semester V\Projek EcoStream\db\verify_db.sql"
 ```
 
 Katakan: 5 tabel, 96 telemetri, constraint kapasitas 0–100, index time-series.
@@ -49,7 +49,7 @@ Tunjukkan: login 200 → tanpa token 401 → role salah 403 → evakuasi 201/202
 ## 3. Sensor live (60 detik) — Ratmawati
 
 ```powershell
-python "D:\Semester V\Manajemen Proyek Perangkat Lunak\WBS 1.3.1\mock_esp32.py" `
+python "D:\Semester V\Projek EcoStream\backend\mock_esp32.py" `
   --transport mqtt --broker broker.emqx.io --scenario cycle --interval 2 --count 4
 ```
 
@@ -90,7 +90,7 @@ Buka slide: diagram arsitektur, WBS, RAB Rp 1.180.000 vs aktual Rp 0
 
 ```powershell
 & "C:\Users\Admin\pgsql15\pgsql\bin\psql.exe" -h localhost -p 5433 -U postgres -d ecostream `
-  -f "D:\Semester V\Manajemen Proyek Perangkat Lunak\WBS 1.3.2\seed.sql"
+  -f "D:\Semester V\Projek EcoStream\db\seed.sql"
 ```
 
 Seed bersifat reset: telemetri 26 jam terakhir, 1 alert OPEN, status koneksi baseline,

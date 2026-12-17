@@ -374,9 +374,9 @@ npm test                    # smoke test API (test_api.mjs)
 
 ## Panduan demo
 
-Urutan tampil ±6 menit ada di [`DEMO_STEPS.md`](DEMO_STEPS.md). Catatan: beberapa
-path di file itu adalah path lokal lama tim — gunakan padanan path repo di README
-ini (`db/seed.sql`, `backend/src/server.js`, `backend/mock_esp32.py`).
+Urutan tampil ±6 menit ada di [`DEMO_STEPS.md`](DEMO_STEPS.md). Path di file itu
+sudah disamakan dengan struktur repo (`db/seed.sql`, `backend/src/server.js`,
+`backend/mock_esp32.py`).
 
 Sebelum demo, reset data:
 

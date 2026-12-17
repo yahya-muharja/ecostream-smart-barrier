@@ -33,10 +33,12 @@ class AlertViewModel(private val repo: EcoRepository) : ViewModel() {
 
     fun acknowledge(alert: Alert) {
         viewModelScope.launch {
-            repo.patchAlert(alert.alert_id, "ACKNOWLEDGED").onSuccess { updated ->
-                val cur = (_state.value as? AlertState.Success)?.alerts ?: return@onSuccess
-                _state.value = AlertState.Success(cur.map { if (it.alert_id == updated.alert_id) updated else it })
-            }
+            repo.patchAlert(alert.alert_id, "ACKNOWLEDGED")
+                .onSuccess { updated ->
+                    val cur = (_state.value as? AlertState.Success)?.alerts ?: return@onSuccess
+                    _state.value = AlertState.Success(cur.map { if (it.alert_id == updated.alert_id) updated else it })
+                }
+                .onFailure { _state.value = AlertState.Error(it.message ?: "Gagal memperbarui alert") }
         }
     }
 

@@ -185,4 +185,16 @@
         android:layout_weight="1"
         android:clipToPadding="false"
         android:padding="16dp" />
+
+    <TextView
+        android:id="@+id/tvEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="Belum ada unit barrier terdaftar.&#10;Tarik ke bawah atau muat ulang nanti."
+        android:textColor="@color/eco_on_surface_secondary"
+        android:textSize="14sp"
+        android:visibility="gone" />
 </LinearLayout>

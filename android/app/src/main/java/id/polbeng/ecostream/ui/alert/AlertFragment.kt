@@ -1,6 +1,7 @@
 package id.polbeng.ecostream.ui.alert
 
 import android.content.res.ColorStateList
+import id.polbeng.ecostream.util.showErrorOrLogin
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -68,15 +69,28 @@ class AlertFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state.collect { state ->
                     when (state) {
-                        is AlertViewModel.AlertState.Success -> adapter.submit(state.alerts)
-                        is AlertViewModel.AlertState.Error ->
-                            Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
+                        is AlertViewModel.AlertState.Success -> bindAlerts(state.alerts)
+                        is AlertViewModel.AlertState.Error -> showErrorOrLogin(state.message)
                         AlertViewModel.AlertState.Loading -> Unit
                     }
                 }
             }
         }
         viewModel.load()
+    }
+
+    private fun bindAlerts(alerts: List<Alert>) {
+        adapter.submit(alerts)
+        val open = alerts.count { it.status == "OPEN" }
+        val ack = alerts.count { it.status == "ACKNOWLEDGED" }
+        val latest = alerts.firstOrNull { it.status == "OPEN" } ?: alerts.firstOrNull()
+        binding.tvBannerTitle.text =
+            if (alerts.isEmpty()) "TIDAK ADA PERINGATAN" else "PERINGATAN AKTIF • $open OPEN • $ack DITANGANI"
+        binding.tvBannerBody.text = latest?.let {
+            "${it.alert_type ?: "ALERT"} — ${it.trigger_value ?: ""}\n${it.location_name ?: it.device_id}"
+        } ?: "Semua barrier dalam kondisi aman."
+        binding.tvEmpty.visibility = if (alerts.isEmpty()) View.VISIBLE else View.GONE
+        binding.rvAlerts.visibility = if (alerts.isEmpty()) View.GONE else View.VISIBLE
     }
 
     override fun onDestroyView() {

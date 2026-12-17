@@ -25,6 +25,7 @@ import id.polbeng.ecostream.model.Barrier
 import id.polbeng.ecostream.model.User
 import id.polbeng.ecostream.repo.EcoRepository
 import id.polbeng.ecostream.util.TokenManager
+import id.polbeng.ecostream.util.showErrorOrLogin
 import kotlinx.coroutines.launch
 
 class BarrierListFragment : Fragment() {
@@ -69,7 +70,7 @@ class BarrierListFragment : Fragment() {
                     when (state) {
                         is BarrierListViewModel.BarrierListState.Success -> bindHome(state.barriers)
                         is BarrierListViewModel.BarrierListState.Error ->
-                            Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
+                            showErrorOrLogin(state.message)
                         BarrierListViewModel.BarrierListState.Loading -> Unit
                     }
                 }
@@ -80,6 +81,8 @@ class BarrierListFragment : Fragment() {
 
     private fun bindHome(barriers: List<Barrier>) {
         adapter.submit(barriers)
+        binding.tvEmpty.visibility = if (barriers.isEmpty()) View.VISIBLE else View.GONE
+        binding.rvBarriers.visibility = if (barriers.isEmpty()) View.GONE else View.VISIBLE
 
         val critical = barriers.count { it.capacity_status == "CRITICAL" }
         val warning = barriers.count { it.capacity_status == "WARNING" }

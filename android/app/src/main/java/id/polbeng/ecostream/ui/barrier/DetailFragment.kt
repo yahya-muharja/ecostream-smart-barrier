@@ -31,6 +31,7 @@ import id.polbeng.ecostream.model.BarrierDetail
 import id.polbeng.ecostream.model.Telemetry
 import id.polbeng.ecostream.repo.EcoRepository
 import id.polbeng.ecostream.util.TokenManager
+import id.polbeng.ecostream.util.showErrorOrLogin
 import kotlinx.coroutines.launch
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.overlay.Marker
@@ -178,7 +179,7 @@ class DetailFragment : Fragment() {
                             is DetailViewModel.DetailState.Success ->
                                 bind(state.barrier, state.telemetry, state.hasOpenAlert, state.alertId)
                             is DetailViewModel.DetailState.Error ->
-                                Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
+                                showErrorOrLogin(state.message)
                             DetailViewModel.DetailState.Loading -> Unit
                         }
                     }
@@ -199,7 +200,7 @@ class DetailFragment : Fragment() {
                                 viewModel.resetSubmit()
                             }
                             is DetailViewModel.SubmitState.Failed ->
-                                Toast.makeText(requireContext(), s.message, Toast.LENGTH_LONG).show()
+                                showErrorOrLogin(s.message)
                             else -> Unit
                         }
                     }

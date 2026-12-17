@@ -1,6 +1,7 @@
 package id.polbeng.ecostream.api
 
 import com.google.gson.GsonBuilder
+import com.google.gson.Strictness
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import id.polbeng.ecostream.BuildConfig
@@ -14,7 +15,7 @@ object RetrofitClient {
 
     private val logging = HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BODY }
     private val client = OkHttpClient.Builder().addInterceptor(logging).build()
-    private val gson = GsonBuilder().setLenient().create()
+    private val gson = GsonBuilder().setStrictness(Strictness.LENIENT).create()
 
     val service: ApiService by lazy {
         Retrofit.Builder()
