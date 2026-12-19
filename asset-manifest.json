@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/ecostream-smart-barrier/static/css/main.161113c5.css",
+    "main.js": "/ecostream-smart-barrier/static/js/main.5282d119.js",
+    "service-worker.js": "/ecostream-smart-barrier/service-worker.js",
+    "index.html": "/ecostream-smart-barrier/index.html",
+    "main.161113c5.css.map": "/ecostream-smart-barrier/static/css/main.161113c5.css.map",
+    "main.5282d119.js.map": "/ecostream-smart-barrier/static/js/main.5282d119.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.161113c5.css",
+    "static/js/main.5282d119.js"
+  ]
+}
