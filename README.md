@@ -378,6 +378,11 @@ Urutan tampil ±6 menit ada di [`DEMO_STEPS.md`](DEMO_STEPS.md). Path di file it
 sudah disamakan dengan struktur repo (`db/seed.sql`, `backend/src/server.js`,
 `backend/mock_esp32.py`).
 
+**Deployment (WBS 1.5.1, Rp0):** artefak siap pakai di `backend/Dockerfile`,
+`backend/render.yaml`, `backend/.env.example`, `webgis/vercel.json`. WebGIS statis
+diterbitkan ke branch `gh-pages` (aktifkan di Settings → Pages). Langkah deploy
+lengkap ada di laporan WBS 1.5.1.
+
 Sebelum demo, reset data:
 
 ```powershell

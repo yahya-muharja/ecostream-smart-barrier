@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ecostream-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MQTT_URL
+        value: mqtt://broker.emqx.io:1883
+      - key: PORT
+        value: 3000
