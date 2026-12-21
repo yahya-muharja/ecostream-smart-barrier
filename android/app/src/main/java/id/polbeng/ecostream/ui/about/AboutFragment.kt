@@ -1,13 +1,14 @@
 package id.polbeng.ecostream.ui.about
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.google.gson.Gson
+import id.polbeng.ecostream.R
 import id.polbeng.ecostream.databinding.FragmentAboutBinding
 import id.polbeng.ecostream.model.User
 import id.polbeng.ecostream.ui.login.LoginActivity
@@ -33,13 +34,12 @@ class AboutFragment : Fragment() {
             requireContext().packageManager.getPackageInfo(requireContext().packageName, 0).versionName
         }.getOrNull() ?: "1.0"
         binding.tvVersion.text = "Versi $version • DLH Kabupaten Bengkalis"
-        binding.tvGithubLink.setOnClickListener {
-            startActivity(
-                Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/yahya-muharja/ecostream-smart-barrier"))
-            )
-        }
+
         bindCurrentUser()
         binding.btnLogout.setOnClickListener { logout() }
+        binding.btnTentangAplikasi.setOnClickListener {
+            findNavController().navigate(R.id.action_aboutFragment_to_tentangAplikasiFragment)
+        }
     }
 
     private fun bindCurrentUser() {

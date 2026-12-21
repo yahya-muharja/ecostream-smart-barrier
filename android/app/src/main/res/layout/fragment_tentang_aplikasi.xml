@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/eco_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- 1. KARTU INFORMASI UTAMA APLIKASI -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_k3_card"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <ImageView
+                android:layout_width="90dp"
+                android:layout_height="90dp"
+                android:layout_gravity="center_horizontal"
+                android:contentDescription="Logo EcoStream"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_splash_icon" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:text="EcoStream"
+                android:textColor="@color/eco_heading"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvVersion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="4dp"
+                android:text="Versi 1.0 • DLH Kabupaten Bengkalis"
+                android:textColor="@color/eco_on_surface_secondary"
+                android:textSize="13sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="14dp"
+                android:background="@color/eco_primary_border" />
+
+            <TextView
+                android:id="@+id/tvDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="3dp"
+                android:text="EcoStream adalah aplikasi Android (Kotlin) untuk memantau kapasitas Smart Trash Barrier IoT, menerima peringatan kritis ≥ 80%, menavigasikan rute evakuasi darat K3, dan mengirim bukti evakuasi ke WebGIS DLH."
+                android:textColor="@color/eco_on_surface"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- 2. TEKNOLOGI YANG DIGUNAKAN -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Teknologi yang Digunakan"
+            android:textColor="@color/eco_heading"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:chipSpacingHorizontal="8dp"
+            app:chipSpacingVertical="8dp"
+            app:singleLine="false">
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:focusable="false"
+                android:text="React 19"
+                android:textColor="@color/eco_heading"
+                android:textSize="13sp"
+                app:chipBackgroundColor="@color/eco_surface"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="36dp"
+                app:chipStrokeColor="@color/eco_border"
+                app:chipStrokeWidth="1dp"
+                app:ensureMinTouchTargetSize="false" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:focusable="false"
+                android:text="Leaflet"
+                android:textColor="@color/eco_heading"
+                android:textSize="13sp"
+                app:chipBackgroundColor="@color/eco_surface"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="36dp"
+                app:chipStrokeColor="@color/eco_border"
+                app:chipStrokeWidth="1dp"
+                app:ensureMinTouchTargetSize="false" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:focusable="false"
+                android:text="Chart.js"
+                android:textColor="@color/eco_heading"
+                android:textSize="13sp"
+                app:chipBackgroundColor="@color/eco_surface"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="36dp"
+                app:chipStrokeColor="@color/eco_border"
+                app:chipStrokeWidth="1dp"
+                app:ensureMinTouchTargetSize="false" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:focusable="false"
+                android:text="Kotlin"
+                android:textColor="@color/eco_heading"
+                android:textSize="13sp"
+                app:chipBackgroundColor="@color/eco_surface"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="36dp"
+                app:chipStrokeColor="@color/eco_border"
+                app:chipStrokeWidth="1dp"
+                app:ensureMinTouchTargetSize="false" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:focusable="false"
+                android:text="Retrofit"
+                android:textColor="@color/eco_heading"
+                android:textSize="13sp"
+                app:chipBackgroundColor="@color/eco_surface"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="36dp"
+                app:chipStrokeColor="@color/eco_border"
+                app:chipStrokeWidth="1dp"
+                app:ensureMinTouchTargetSize="false" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:focusable="false"
+                android:text="MPAndroidChart"
+                android:textColor="@color/eco_heading"
+                android:textSize="13sp"
+                app:chipBackgroundColor="@color/eco_surface"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="36dp"
+                app:chipStrokeColor="@color/eco_border"
+                app:chipStrokeWidth="1dp"
+                app:ensureMinTouchTargetSize="false" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:focusable="false"
+                android:text="osmdroid"
+                android:textColor="@color/eco_heading"
+                android:textSize="13sp"
+                app:chipBackgroundColor="@color/eco_surface"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="36dp"
+                app:chipStrokeColor="@color/eco_border"
+                app:chipStrokeWidth="1dp"
+                app:ensureMinTouchTargetSize="false" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:focusable="false"
+                android:text="PostgreSQL"
+                android:textColor="@color/eco_heading"
+                android:textSize="13sp"
+                app:chipBackgroundColor="@color/eco_surface"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="36dp"
+                app:chipStrokeColor="@color/eco_border"
+                app:chipStrokeWidth="1dp"
+                app:ensureMinTouchTargetSize="false" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:focusable="false"
+                android:text="MQTT"
+                android:textColor="@color/eco_heading"
+                android:textSize="13sp"
+                app:chipBackgroundColor="@color/eco_surface"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="36dp"
+                app:chipStrokeColor="@color/eco_border"
+                app:chipStrokeWidth="1dp"
+                app:ensureMinTouchTargetSize="false" />
+
+            <com.google.android.material.chip.Chip
+                style="@style/Widget.MaterialComponents.Chip.Action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:focusable="false"
+                android:text="Node.js"
+                android:textColor="@color/eco_heading"
+                android:textSize="13sp"
+                app:chipBackgroundColor="@color/eco_surface"
+                app:chipCornerRadius="16dp"
+                app:chipMinHeight="36dp"
+                app:chipStrokeColor="@color/eco_border"
+                app:chipStrokeWidth="1dp"
+                app:ensureMinTouchTargetSize="false" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <!-- 3. TIM PENGEMBANG -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Tim Pengembang"
+            android:textColor="@color/eco_heading"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <!-- DEVELOPER 1: Yahya Muharja -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="@color/eco_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/eco_border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Element 1: Banner header berwarna teal -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_dev_header" />
+
+                <!-- Element 2: Foto profil berbentuk lingkaran -->
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="-38dp"
+                    android:contentDescription="Foto Yahya Muharja"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/yahyamuharja"
+                    app:shapeAppearanceOverlay="@style/CircleImageViewOverlay"
+                    app:strokeColor="@color/white"
+                    app:strokeWidth="3dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingBottom="16dp">
+
+                    <!-- Element 3: Nama lengkap developer -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="8dp"
+                        android:text="Yahya Muharja"
+                        android:textColor="@color/eco_heading"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <!-- Element 4: Badge atau label peran developer -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_role_badge"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="4dp"
+                        android:text="Project Manager / Hustler"
+                        android:textColor="@color/eco_link"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="14dp"
+                        android:background="@color/eco_border" />
+
+                    <!-- Element 5: Informasi akademik & kontak -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="NIM: 6304240060"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Email: ymid426@gmail.com"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Nomor HP/WA: 0895601650343"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Prodi: D4 Rekayasa Perangkat Lunak"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Jurusan: Teknik Informatika"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Perguruan Tinggi: Politeknik Negeri Bengkalis"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- DEVELOPER 2: Muthohhirin Hakimi -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="@color/eco_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/eco_border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Element 1: Banner header berwarna teal -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_dev_header" />
+
+                <!-- Element 2: Foto profil berbentuk lingkaran -->
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="-38dp"
+                    android:contentDescription="Foto Muthohhirin Hakimi"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/muthohhirinhakimi"
+                    app:shapeAppearanceOverlay="@style/CircleImageViewOverlay"
+                    app:strokeColor="@color/white"
+                    app:strokeWidth="3dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingBottom="16dp">
+
+                    <!-- Element 3: Nama lengkap developer -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="8dp"
+                        android:text="Muthohhirin Hakimi"
+                        android:textColor="@color/eco_heading"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <!-- Element 4: Badge atau label peran developer -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_role_badge"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="4dp"
+                        android:text="UI/UX &amp; Mobile Kotlin / Hipster"
+                        android:textColor="@color/eco_link"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="14dp"
+                        android:background="@color/eco_border" />
+
+                    <!-- Element 5: Informasi akademik & kontak -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="NIM: 6304240061"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Email: mthnkimi@gmail.com"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Nomor HP/WA: 081365887417"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Prodi: D4 Rekayasa Perangkat Lunak"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Jurusan: Teknik Informatika"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Perguruan Tinggi: Politeknik Negeri Bengkalis"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- DEVELOPER 3: Ratmawati -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="@color/eco_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/eco_border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Element 1: Banner header berwarna teal -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_dev_header" />
+
+                <!-- Element 2: Foto profil berbentuk lingkaran -->
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="-38dp"
+                    android:contentDescription="Foto Ratmawati"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ratmawati"
+                    app:shapeAppearanceOverlay="@style/CircleImageViewOverlay"
+                    app:strokeColor="@color/white"
+                    app:strokeWidth="3dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingBottom="16dp">
+
+                    <!-- Element 3: Nama lengkap developer -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="8dp"
+                        android:text="Ratmawati"
+                        android:textColor="@color/eco_heading"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <!-- Element 4: Badge atau label peran developer -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_role_badge"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="4dp"
+                        android:text="IoT &amp; Backend / Hacker"
+                        android:textColor="@color/eco_link"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="14dp"
+                        android:background="@color/eco_border" />
+
+                    <!-- Element 5: Informasi akademik & kontak -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="NIM: 6304240074"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Email: ratmawati310805@gmail.com"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Nomor HP/WA: 082283520141"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Prodi: D4 Rekayasa Perangkat Lunak"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Jurusan: Teknik Informatika"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Perguruan Tinggi: Politeknik Negeri Bengkalis"
+                        android:textColor="@color/eco_on_surface"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>
